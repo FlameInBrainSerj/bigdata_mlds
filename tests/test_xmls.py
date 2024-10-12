@@ -1,6 +1,7 @@
+from pathlib import Path
+
 import yaml
 from jinja2 import Template
-from pathlib import Path
 
 root_path = Path(__file__).parent.parent
 config_path = root_path / "config.yaml"
@@ -22,7 +23,6 @@ def parse_xml(name):
 
     with open(xml_generated_path / generated_name, "w") as f:
         f.write(output)
-        
 
 
 names = [
@@ -35,6 +35,6 @@ names = [
     ".profile",
 ]
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     for name in names:
         parse_xml(name)
