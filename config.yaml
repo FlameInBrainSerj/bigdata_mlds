@@ -1,20 +1,19 @@
 ssh_key_file: "/"
 
-hosts:
-  - external: 176.109.81.243
+external: 176.109.81.243
 
-  - jump-node:
-    - name: team-10-jn
-    - ip:   192.168.1.42
-  - name-node:
-    - name: team-10-nn
-    - ip:   192.168.1.42
-  - data01-node:
-    - name: team-10-dn-0
-    - ip:   192.168.1.43
-  - data02-node:
-    - name: team-10-dn-1
-    - ip:   192.168.1.44
+jump-node:
+- name: "team-10-jn"
+- ip:   192.168.1.42
+name_node:
+- name: "team-10-nn"
+- ip:   192.168.1.42
+data01-node:
+- name: "team-10-dn-00"
+- ip:   192.168.1.43
+data02-node:
+- name: "team-10-dn-01"
+- ip:   192.168.1.44
 
 hadoop:
-  - url: https://dlcdn.apache.org/hadoop/common/hadoop-3.4.0/hadoop-3.4.0.tar.gz
+  - url: "https://dlcdn.apache.org/hadoop/common/hadoop-3.4.0/hadoop-3.4.0.tar.gz"
