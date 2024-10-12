@@ -1,0 +1,5 @@
+python-dotenv
+scp
+paramiko
+PyYAML
+Jinja2
