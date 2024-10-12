@@ -22,6 +22,7 @@ def parse_xml(name):
 
     with open(xml_generated_path / generated_name, "w") as f:
         f.write(output)
+        
 
 
 names = [
