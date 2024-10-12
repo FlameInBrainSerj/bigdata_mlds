@@ -18,7 +18,7 @@
 
 <configuration>
     <property>
-        <name>fs.defaultFS</name> 
-        <value>hdfs://{{ name_node['name'] }}:9000</value> 
+        <name>dfs.replication</name>
+        <value>3</value>
     </property>
 </configuration>

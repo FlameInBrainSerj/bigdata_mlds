@@ -19,6 +19,6 @@
 <configuration>
     <property>
         <name>fs.defaultFS</name> 
-        <value>hdfs://:9000</value> 
+        <value>hdfs://{{ name_node.name }}:9000</value> 
     </property>
 </configuration>
