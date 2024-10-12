@@ -8,10 +8,10 @@ jump_node:
 name_node:
  name: "team-10-nn"
  ip:   192.168.1.42
-data01_node:
+data_node_00:
  name: "team-10-dn-00"
  ip:   192.168.1.43
-data02_node:
+data_node_01:
  name: "team-10-dn-01"
  ip:   192.168.1.44
 
