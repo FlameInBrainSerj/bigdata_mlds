@@ -1,4 +1,5 @@
 import threading
+from time import sleep
 
 import paramiko
 
@@ -20,12 +21,9 @@ class ssh:
             username=username,
             key_filename=ssh_key_file,
         )
-        self.transport = paramiko.Transport((address, 22))
-        self.transport.connect(username=username, key_filename=ssh_key_file)
-
-        thread = threading.Thread(target=self.process)
-        thread.daemon = True
-        thread.start()
+        # self.transport = paramiko.Transport((address, 22))
+        # ssh_key = paramiko.Ed25519Key.from_private_key_file(filename=ssh_key_file)
+        # self.transport.connect(username=username, pkey=ssh_key)
 
     def close_connection(self):
         if self.client is not None:
@@ -33,11 +31,24 @@ class ssh:
             self.transport.close()
 
     def open_shell(self):
-        self.shell = self.client.invoke_shell()
+        self.stdin, self.stdout, self.stderr = self.client.exec_command("ls")
+        self.stdout.readlines()
 
-    def send_shell(self, command):
-        if self.shell:
-            self.shell.send(command + "\n")
+        thread = threading.Thread(target=self.process)
+        thread.daemon = True
+        thread.start()
+
+    def send_shell(self, command, stdin=False):
+        if self.stdin:
+            self.stdin, self.stdout, self.stderr = self.client.exec_command(
+                command, get_pty=True
+            )
+            self.stdout.channel.set_combine_stderr(True)
+            if stdin:
+                for line in stdin:
+                    self.stdin.write(line + "\n")
+                    sleep(0.05)
+            print(command, stdin)
         else:
             print("Shell not opened.")
 
@@ -45,10 +56,10 @@ class ssh:
         global strdata, fulldata
         while True:
             # Print data when available
-            if self.shell is not None and self.shell.recv_ready():
-                alldata = self.shell.recv(1024)
-                while self.shell.recv_ready():
-                    alldata += self.shell.recv(1024)
+            if self.stdout.channel.recv_ready():
+                alldata = self.stdout.channel.recv(5)
+                while self.stdout.channel.recv_ready():
+                    alldata += self.stdout.channel.recv(5)
                 strdata = strdata + str(alldata)
                 fulldata = fulldata + str(alldata)
                 strdata = self.print_lines(

@@ -29,10 +29,21 @@ def make_hosts_file(config):
 
 
 def make_user_key(client, config):
-    client.send_shell("sudo adduser hadoop")
-    client.send_shell(os.getenv("REMOTE_USER_PASS"))
-    client.send_shell(os.getenv("HADOOP_USER_PASS"))
-    client.send_shell(os.getenv("HADOOP_USER_PASS"))
+    client.send_shell(
+        "sudo adduser hadoop",
+        stdin=[
+            os.getenv("REMOTE_USER_PASS"),
+            os.getenv("HADOOP_USER_PASS"),
+            os.getenv("HADOOP_USER_PASS"),
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "y",
+        ],
+    )
     hosts = make_hosts_file(config)
     client.send_shell(f"sudo echo '{hosts}' > /etc/hosts")
     client.send_shell("sudo -i -u hadoop")
@@ -43,21 +54,24 @@ def make_user_key(client, config):
 def hw1(config):
     # Yup, looks like some pornography
     # Feels like one too
-    client = ssh(config.external, os.getenv("REMOTE_USER_NAME"), config.ssh_key_file)
+    client = ssh(
+        config["external"], os.getenv("REMOTE_USER_NAME"), config["ssh_key_file"]
+    )
     client.open_shell()
     make_user_key(client, config)
     client.send_shell(f"wget {config["hadoop"]["url"]}")
     # Костыли ееее
     input("PLEASE PRESS ENTER WHEN HADOOP IS DOWNLOADED")
-
+    return
     for node in ["name_node", "data_node_00", "data_node_01"]:
         client.send_shell(f"ssh {os.getenv('REMOTE_USER_NAME')}@{config[node]['name']}")
         client.send_shell("yes")
         client.send_shell(os.getenv("REMOTE_USER_PASS"))
         make_user_key(client, config)
-        client.send_shell(f"ssh-copy-id hadoop@{config['jump_node']['name']}")
-        client.send_shell("yes")
-        client.send_shell(os.getenv("HADOOP_USER_PASS"))
+        client.send_shell(
+            f"ssh-copy-id hadoop@{config['jump_node']['name']}",
+            stdin=f"yes\n{os.getenv('HADOOP_USER_PASS')}",
+        )
         client.send_shell("exit")
 
     for node in ["name_node", "data_node_00", "data_node_01"]:
