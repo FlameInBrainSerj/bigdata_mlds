@@ -1,5 +1,3 @@
-ssh_key_file: "/home/markblumenau/Downloads/id_ed25519_mts"
-
 external: 91.142.74.206
 
 jump_node:
@@ -14,8 +12,3 @@ data_node_00:
 data_node_01:
  name: "team-10-dn-01"
  ip:   10.10.2.79
-
-hadoop:
-  url: "https://dlcdn.apache.org/hadoop/common/hadoop-3.4.0/hadoop-3.4.0.tar.gz"
-
-java_home: "/usr/lib/jvm/java-11-openjdk-amd64"

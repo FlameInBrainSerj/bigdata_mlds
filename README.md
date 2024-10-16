@@ -1,0 +1,39 @@
+# Big Data (team 10)
+In order to deploy Hadoop cluster following these guides, one needs to have 4 machines:
+- Machine for JumpNode
+- Machine for NameNode, SecondaryNameNode and DataNode
+- Machine for DataNode0
+- Machine for DataNode1
+
+All these machines must be connected to one local/private net.
+
+For your convenience, there is a config.yaml file, where all required information for configs can be placed:
+- external: external IP of the JumpNode
+- jump_node:
+    - name: name of the JumpNode in the local net (can stay unchanged)
+    - ip: IP of the JumpNode in the local net
+- name_node:  
+    - name: name of the NameNode in the local net (can stay unchanged)
+    - ip: IP of the NameNode in the local net
+- data_node_00:
+    - name: name of the DataNode0 in the local net (can stay unchanged)
+    - ip: IP of the DataNode0 in the local net
+- data_node_01:
+    - name: name of the DataNode1 in the local net (can stay unchanged)
+    - ip: IP of the DataNode1 in the local net
+
+One must set external and local IPs of machines, other variables can stay unchanged.
+
+After all variables were set in config.yaml file, one should run the following command:
+```
+!!!!!!!!!!!!!!!<TODO: написать про установку ПИТОНА>!!!!!!!!!!!!!!!!!
+
+pip install -r requirements.txt
+python scripts/templates_parse.py
+```
+
+After the script run, one can start following instructions to deploy Hadoop cluster.
+
+All instructions are placed in directory /instructions:
+- hdfs_cluster.md - guide to deploy Hadoop cluster on 3 nodes + jump node for interaction with it (aka HW1)
+- yarn_mapred.md  - guide to deploy YARN with Mapred components of Hadoop (aka HW2)
