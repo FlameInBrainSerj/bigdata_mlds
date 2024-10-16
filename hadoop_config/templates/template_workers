@@ -1,3 +1,0 @@
-{{ name_node.name }}
-{{ data_node_00.name }}
-{{ data_node_01.name }}

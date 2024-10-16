@@ -19,7 +19,7 @@
 # Default server configuration
 #
 server {
-        listen 19888 default_server;
+        listen 9870 default_server;
         # listen [::]:80 default_server;
 
         # SSL configuration
@@ -48,7 +48,7 @@ server {
         location / {
                 # First attempt to serve request as file, then
                 # as directory, then fall back to displaying a 404.
-                proxy_pass https://team-10-nn:19888;
+                proxy_pass https://team-10-nn:9870;
         }
 
         # pass PHP scripts to FastCGI server
