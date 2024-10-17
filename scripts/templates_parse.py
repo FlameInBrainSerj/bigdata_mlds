@@ -6,11 +6,11 @@ from jinja2 import Template
 root_path = Path(__file__).parent.parent
 config_path = root_path / "config.yaml"
 
-hadoop_templates_path = root_path / 'configs' / "hadoop" / "templates"
-hadoop_generated_path = root_path / 'configs' / "hadoop" / "generated"
+hadoop_templates_path = root_path / "configs" / "hadoop" / "templates"
+hadoop_generated_path = root_path / "configs" / "hadoop" / "generated"
 
-nginx_templates_path = root_path / 'configs' / "nginx" / "templates"
-nginx_generated_path = root_path / 'configs' / "nginx" / "generated"
+nginx_templates_path = root_path / "configs" / "nginx" / "templates"
+nginx_generated_path = root_path / "configs" / "nginx" / "generated"
 
 with open(config_path) as f:
     config = yaml.safe_load(f)
@@ -37,6 +37,7 @@ hadoop_names = [
     "workers",
     "hadoop-env.sh",
     ".profile",
+    "hosts",
 ]
 
 nginx_names = [
