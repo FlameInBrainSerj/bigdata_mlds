@@ -1,2 +1,116 @@
 # YARN and Mapreduce components of Hadoop
 
+**Important remark**: Before proceeding to this guide, complete all steps from instruction hdfs_cluster.md with deployment of Hadoop cluster!
+
+Let's define some variables which will be used during this instruction:
+- REMOTE_USER_NAME - name of the user on all nodes (must be given by instructor)
+- REMOTE_USER_PASS - password of user above (must be given by instructor)
+- HADOOP_USER_PASS - password for the hadoop user for all nodes (simply generate hard password for hadoop user yourself)
+- All variables from config.yaml (i.e. external, jump_node.name, etc.)
+
+Remarks:
+- One's SSH public key must be previously put into the JumpNode by the instructor
+- If 'sudo' is used, then value of REMOTE_USER_PASS must be passed, if required
+- If after some commands execution one will be asked to press 'Enter' or pass "yes", please, do so
+- When notation \$(variable_name) is used, it means that you should pass the value of this variable, i.e:
+```bash
+REMOTE_USER_NAME    = team
+external            = 91.142.74.206
+
+ssh $(REMOTE_USER_NAME)@$(external)
+# The commmand above must be replaced with values of variables
+ssh team@91.142.74.206
+```
+
+Let's start!
+
+1. Connect to JumpNode:
+```bash
+# Connect to JumpNode
+ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
+# Switch to hadop user
+sudo -i -u hadoop
+```
+
+2. Connect to NameNode:
+```bash
+ssh $(REMOTE_USER_NAME)@$(name_node.ip)
+```
+
+3. Get to the following directory:
+```bash
+cd hadoop-3.4.0/etc/hadoop
+```
+
+4. Copy the content of file _configs/hadoop/generated/mapred-site.xml_ from your local machine to the _mapred-site.xml_ on NameNode to the current directory
+
+5. Copy the content of file _configs/hadoop/generated/yarn-site.xml_ from your local machine to the _yarn-site.xml_ on NameNode to the current directory
+
+6. Transfer all the files to all other nodes:
+```bash
+# Paste mapred-site.xml to DataNode0
+scp mapred-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+# Paste mapred-site.xml to DataNode1
+scp mapred-site.xml $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+
+# Paste yarn-site.xml to DataNode0
+scp yarn-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+# Paste yarn-site.xml to DataNode1
+scp yarn-site.xml $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+```
+
+7. Get to the /hadoop-3.4.0 directory:
+```bash
+cd ../../
+```
+
+8. Start the YARN by running the following:
+```bash
+sbin/start-yarn.sh
+```
+
+9. Start the HistoryServer by running the following:
+```bash
+mapred —daemon start historyserver
+```
+
+10. Return to JumpNode:
+```bash
+# Return to JumpNode
+exit
+# Exit to user $(REMOTE_USER_NAME) on JumpNode
+exit
+```
+
+11. Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
+
+12. Copy the content of file _configs/nginx/generated/dh_ from your local machine to the _/etc/nginx/sites-available/dh_ on JumpNode
+
+13. Create the links and restart the nginx
+```bash
+# Create the links
+sudo ln -s /etc/nginx/sites-available/ya /etc/nginx/sites-enabled/ya
+sudo ln -s /etc/nginx/sites-available/dh /etc/nginx/sites-enabled/dh
+
+# Restart the nginx
+sudo systemctl reload nginx
+```
+
+The setup is finished!
+
+Now you can access the YARN service interface by: https://\$(external):8088/
+Now you can access the HistorServer service interface by: https://\$(external):19888/
+
+To stop the YARN and HistorServer, do the following:
+```bash
+# Connect to NameNode
+ssh $(REMOTE_USER_NAME)@$(name_node.ip)
+# Switch to hadop user
+sudo -i -u hadoop
+# Get to the /hadoop-3.4.0 directory
+cd /hadoop-3.4.0
+# Stop the HistorServer by running the command below
+mapred —daemon stop historyserver
+# Stop the YARN by running the command below
+sbin/stop-yarn.sh
+```
