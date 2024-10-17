@@ -12,3 +12,5 @@ data_node_00:
 data_node_01:
  name: "team-10-dn-01"
  ip:   10.10.2.79
+
+java_home: "/usr/lib/jvm/java-11-openjdk-amd64"

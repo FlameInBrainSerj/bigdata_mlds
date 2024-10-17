@@ -172,3 +172,150 @@ scp hadoop-3.4.0.tar.gz $(data_node_00.name):home/hadoop/
 # Paste to DataNode1
 scp hadoop-3.4.0.tar.gz $(data_node_01.name):home/hadoop/
 ```
+
+24. Connect to NameNode, unarchive hadoop package and return to JumpNode:
+```bash
+# Connect to NameNode
+ssh $(REMOTE_USER_NAME)@$(name_node.ip)
+# Unarchive hadoop package
+tar -xvzf hadoop-3.4.0.tar.gz
+# Return to JumpNode
+exit
+```
+
+25. Connect to DataNode0, unarchive hadoop package and return to JumpNode:
+```bash
+# Connect to DataNode0
+ssh $(REMOTE_USER_NAME)@$(data_node_00.ip)
+# Unarchive hadoop package
+tar -xvzf hadoop-3.4.0.tar.gz
+# Return to JumpNode
+exit
+```
+
+26. Connect to DataNode1, unarchive hadoop package and return to JumpNode:
+```bash
+# Connect to DataNode1
+ssh $(REMOTE_USER_NAME)@$(data_node_01.ip)
+# Unarchive hadoop package
+tar -xvzf hadoop-3.4.0.tar.gz
+# Return to JumpNode
+exit
+```
+
+27. Connect to NameNode and switch to hadoop user:
+```bash
+# Connect to NameNode
+ssh $(REMOTE_USER_NAME)@$(name_node.ip)
+# Switch to hadop user
+sudo -i -u hadoop
+```
+
+28. Copy the content of file _configs/hadoop/generated/.profile_ from your local machine to the _~/.profile_ on NameNode
+
+29. Activate ~/.profile:
+```bash
+source ~/.profile
+```
+
+30. Transfer the file to all other nodes:
+```bash
+# Paste to DataNode0
+scp ~/.profile $(data_node_00.name):home/hadoop
+# Paste to DataNode1
+scp ~/.profile $(data_node_01.name):home/hadoop
+```
+
+31. Connect to DataNode0, activate ~/.profile and return to NameNode:
+```bash
+# Connect to DataNode0
+ssh $(REMOTE_USER_NAME)@$(data_node_00.ip)
+# Activate ~/.profile
+source ~/.profile
+# Return to NameNode
+exit
+```
+
+31. Connect to DataNode1, activate ~/.profile and return to NameNode:
+```bash
+# Connect to DataNode1
+ssh $(REMOTE_USER_NAME)@$(data_node_01.ip)
+# Activate ~/.profile
+source ~/.profile
+# Return to NameNode
+exit
+```
+
+32. Get to the hadoop directory:
+```bash
+cd hadoop-3.4.0/etc/hadoop
+```
+
+33. Copy the content of file _configs/hadoop/generated/hadoop-env.sh_ from your local machine to the _hadoop-env.sh_ on NameNode to the current directory
+
+34. Transfer the file to all other nodes:
+```bash
+# Paste to DataNode0
+scp hadoop-env.sh $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+# Paste to DataNode1
+scp hadoop-env.sh $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+```
+
+35. Copy the content of file _configs/hadoop/generated/core-site.xml_ from your local machine to the _core-site.xml_ on NameNode to the current directory
+
+36. Copy the content of file _configs/hadoop/generated/hdfs-site.xml_ from your local machine to the _hdfs-site.xml_ on NameNode to the current directory
+
+37. Copy the content of file _configs/hadoop/generated/workers_ from your local machine to the _workers_ on NameNode to the current directory
+
+
+34. Transfer all the files to all other nodes:
+```bash
+# Paste core-site.xml to DataNode0
+scp core-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+# Paste core-site.xml to DataNode1
+scp core-site.xml $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+
+# Paste hdfs-site.xml to DataNode0
+scp hdfs-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+# Paste hdfs-site.xml to DataNode1
+scp hdfs-site.xml $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+
+# Paste workers to DataNode0
+scp workers $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+# Paste workers to DataNode1
+scp workers $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+```
+
+35. Get to the /hadoop-3.4.0 directory:
+```bash
+cd ../../
+```
+
+36. Format the namenode:
+```bash
+bin/hdfs namenode -format
+```
+
+37. Start the Hadoop:
+```bash
+sbin/start-dfs.sh
+```
+
+38. Return to JumpNode:
+```bash
+exit
+```
+
+39. Copy the content of file _configs/nginx/generated/nn_ from your local machine to the _/etc/nginx/sites-available/nn_ on JumpNode
+
+40. Create the link and restart the nginx
+```bash
+# Create the link
+sudo ln -s /etc/nginx/sites-available/nn /etc/nginx/sites-enabled/nn
+# Restart the nginx
+sudo systemctl reload nginx
+```
+
+The setup is finished!
+
+Now you can access the Hadoop service interface by: https://\$(external):9870/

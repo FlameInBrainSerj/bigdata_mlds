@@ -27,5 +27,5 @@ if [ -d "$HOME/.local/bin" ] ; then
 fi
 
 export HADOOP_HOME=/home/hadoop/hadoop-3.4.0
-export JAVA_HOME=
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin

@@ -12,7 +12,7 @@ For your convenience, there is a config.yaml file, where all required informatio
 - jump_node:
     - name: name of the JumpNode in the local net (can stay unchanged)
     - ip: IP of the JumpNode in the local net
-- name_node:  
+- name_node:
     - name: name of the NameNode in the local net (can stay unchanged)
     - ip: IP of the NameNode in the local net
 - data_node_00:
@@ -21,6 +21,7 @@ For your convenience, there is a config.yaml file, where all required informatio
 - data_node_01:
     - name: name of the DataNode1 in the local net (can stay unchanged)
     - ip: IP of the DataNode1 in the local net
+- java_home: full path to the Java on the node
 
 One must set external and local IPs of machines, other variables can stay unchanged.
 
