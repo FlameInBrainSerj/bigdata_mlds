@@ -48,7 +48,7 @@ server {
         location / {
                 # First attempt to serve request as file, then
                 # as directory, then fall back to displaying a 404.
-                proxy_pass https://{{ name_node.name }}:8088;
+                proxy_pass http://{{ name_node.name }}:8088;
         }
 
         # pass PHP scripts to FastCGI server
