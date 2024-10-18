@@ -34,7 +34,7 @@ sudo -i -u hadoop
 
 2. Connect to NameNode:
 ```bash
-ssh $(REMOTE_USER_NAME)@$(name_node.ip)
+ssh hadoop@$(name_node.name)
 ```
 
 3. Get to the following directory:
@@ -71,7 +71,7 @@ sbin/start-yarn.sh
 
 9. Start the HistoryServer by running the following:
 ```bash
-mapred —daemon start historyserver
+mapred --daemon start historyserver
 ```
 
 10. Return to JumpNode:
@@ -98,19 +98,22 @@ sudo systemctl reload nginx
 
 The setup is finished!
 
-Now you can access the YARN service interface by: https://\$(external):8088/
-Now you can access the HistorServer service interface by: https://\$(external):19888/
+Now you can access:
+- YARN service interface by: https://\$(external):8088/
+- HistorServer service interface by: https://\$(external):19888/
 
 To stop the YARN and HistorServer, do the following:
 ```bash
-# Connect to NameNode
-ssh $(REMOTE_USER_NAME)@$(name_node.ip)
-# Switch to hadop user
+# You are currently on the JumpNode since last step
+
+# Switch to hadoop user
 sudo -i -u hadoop
+# Connect to NameNode
+ssh haddop@$(name_node.name)
 # Get to the /hadoop-3.4.0 directory
-cd /hadoop-3.4.0
+cd hadoop-3.4.0/
 # Stop the HistorServer by running the command below
-mapred —daemon stop historyserver
+mapred --daemon stop historyserver
 # Stop the YARN by running the command below
 sbin/stop-yarn.sh
 ```

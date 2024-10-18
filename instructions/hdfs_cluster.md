@@ -338,7 +338,7 @@ Now you can access:
 # Switch to hadoop user
 sudo -i -u hadoop
 # Connect to NameNode
-ssh hadoop@$(name_node.ip)
+ssh hadoop@$(name_node.name)
 # Get to the /hadoop-3.4.0 directory
 cd hadoop-3.4.0/
 # Stop the Hadoop by running the command below
