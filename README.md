@@ -25,11 +25,17 @@ For your convenience, there is a config.yaml file, where all required informatio
 
 One must set external and local IPs of machines, other variables can stay unchanged.
 
-After all variables were set in config.yaml file, one should run the following command:
-```
-!!!!!!!!!!!!!!!<TODO: написать про установку ПИТОНА>!!!!!!!!!!!!!!!!!
+After all variables were set in config.yaml file, one should run the following command in command line:
+```bash
+# If Python is not installed, run the following commands
+sudo apt update
+sudo apt install python3.11
+sudo apt install python3-pip
 
+# Install required packages
 pip install -r requirements.txt
+
+# Run the script to parse the templates of configs
 python scripts/templates_parse.py
 ```
 
