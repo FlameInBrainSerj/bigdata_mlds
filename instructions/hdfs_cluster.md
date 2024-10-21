@@ -1,9 +1,13 @@
 # Hadoop cluster on 3 nodes with separate jump node
 
 Let's define some variables which will be used during this instruction:
-- REMOTE_USER_NAME - name of the user on all nodes (must be given by instructor)
-- REMOTE_USER_PASS - password of user above (must be given by instructor)
-- HADOOP_USER_PASS - password for the hadoop user for all nodes (simply generate hard password for hadoop user yourself)
+- REMOTE_USER_NAME:
+    - Description: name of the user on all nodes (must be given by instructor)
+    - Default: 'team'
+- REMOTE_USER_PASS
+    - Description: password of user above (must be given by instructor)
+- HADOOP_USER_PASS
+    - Description: password for the hadoop user for all nodes (simply generate hard password for hadoop user yourself)
 - All variables from config.yaml (i.e. external, jump_node.name, etc.)
 
 Remarks:
