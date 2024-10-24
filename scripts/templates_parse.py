@@ -12,6 +12,10 @@ hadoop_generated_path = root_path / "configs" / "hadoop" / "generated"
 nginx_templates_path = root_path / "configs" / "nginx" / "templates"
 nginx_generated_path = root_path / "configs" / "nginx" / "generated"
 
+postgres_templates_path = root_path / "configs" / "postgres" / "templates"
+postgres_generated_path = root_path / "configs" / "postgres" / "generated"
+
+
 with open(config_path) as f:
     config = yaml.safe_load(f)
 
@@ -38,6 +42,8 @@ hadoop_names = [
     "hadoop-env.sh",
     ".profile",
     "hosts",
+    "jn_.profile",
+    "hive-site.xml",
 ]
 
 nginx_names = [
@@ -47,6 +53,11 @@ nginx_names = [
     "dn_01",
     "ya",
     "dh",
+]
+
+postgres_names = [
+    "postgresql.conf",
+    "pg_hba.conf",
 ]
 
 if __name__ == "__main__":
@@ -61,5 +72,12 @@ if __name__ == "__main__":
         parse_xml(
             templates_path=nginx_templates_path,
             generated_path=nginx_generated_path,
+            name=name,
+        )
+
+    for name in postgres_names:
+        parse_xml(
+            templates_path=postgres_templates_path,
+            generated_path=postgres_generated_path,
             name=name,
         )

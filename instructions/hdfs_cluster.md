@@ -48,7 +48,7 @@ ssh-keygen # Then SSH key will be created with certain ssh_id
 cat .ssh/$(ssh_id).pub # Copy and save this key
 ```
 
-5. Run the following command and wait till hadoop is downloaded:
+5. Run the following command and wait till hadoop package is downloaded:
 ```bash
 wget https://dlcdn.apache.org/hadoop/common/hadoop-3.4.0/hadoop-3.4.0.tar.gz
 ```
