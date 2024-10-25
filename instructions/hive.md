@@ -159,7 +159,7 @@ bin/schematool -dbType postgres -initSchema
 hive --hiveconf hive.server2.enable.doAs=false --hiveconf hive.security.authorization.enabled=false --service hiveserver2 1>> /tmp/hs2.log 2>> /tmp/hs2.log &
 ```
 
-27. Let's try to connect to Hive CLI: beeline:
+27. Let's try to connect to beeline (Hive CLI):
 ```bash
 beeline -u jdbc:hive2://$(jump_node.name):5433
 ```
@@ -176,11 +176,94 @@ The setup is finished!
 Now you can access:
 - Hive service interface by: https://\$(external):10002/
 
-Now as we have Hive set, we can enrich our Hadoop system with data! (finally :))
+Now as we have Hive set, we can enrich our Hadoop system with data and store it in SQL-like form! (finally :))
 
-Data can be found on Yandex Disk by following link: [data](https://www.kaggle.com/datasets/microize/newyork-yellow-taxi-trip-data-2020-2019/data?select=yellow_tripdata_2019-08.csv)
+Data can be found on Yandex Disk by following link: [data](https://disk.yandex.ru/d/V01PHJaNheU_pg)
 
-**TODO:**
-- Preprocess data
-- Write guide for pushing data to Hadoop and then to Hive
-- Realize partitioning
+29. Create folder in hdfs for input data and give required permissions:
+```bash
+# Since last step, you are currently on JumpNode under hadoop user
+hdfs dfs -mkdir /input
+hdfs dfs -chmod g+w /input
+```
+
+30. Put downloaded data to HDFS:
+```bash
+hdfs dfs -put path/to/data/hadoop_data_taxi.csv /input
+```
+
+Now let's transform this file to relational data.
+
+31. Connect to beeline (Hive CLI):
+```bash
+beeline -u jdbc:hive2://$(jump_node.name):5433
+```
+
+32. Run the following commands:
+```bash
+# Use earlier created database
+USE test;
+
+# Create temporary table for the data
+CREATE TABLE IF NOT EXISTS test.taxi_data_temp (
+    VendorID                    INT,
+    tpep_pickup_datetime        TIMESTAMP,
+    tpep_dropoff_datetime       TIMESTAMP,
+    passenger_count             INT,
+    trip_distance               DECIMAL(5, 2),
+    payment_type                INT,
+    tip_amount                  DECIMAL(5, 2),
+    total_amount                DECIMAL(7, 2),
+    date_month                  STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+;
+
+# Load data to Hive
+LOAD DATA INPATH 'input/hadoop_data_taxi.csv' INTO TABLE test.taxi_data_temp;
+```
+
+33. Run typical SQL command on newly created table (just for testing purposes):
+```bash
+SELECT COUNT(*) form test.taxi_data;
+```
+
+34. It's better to store data in partitioned format, so, let's do so:
+```bash
+# Create table with partitioning
+CREATE TABLE IF NOT EXISTS test.taxi_data_partitioned (
+    VendorID                    INT,
+    tpep_pickup_datetime        TIMESTAMP,
+    tpep_dropoff_datetime       TIMESTAMP,
+    passenger_count             INT,
+    trip_distance               DECIMAL(5, 2),
+    payment_type                INT,
+    tip_amount                  DECIMAL(5, 2),
+    total_amount                DECIMAL(7, 2),
+    date_month                  STRING
+)
+PARTITIONED BY (date_month STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+;
+
+# Load data to this table from temporary table
+INSERT OVERWRITE TABLE taxi_data_partitioned
+PARTITION(date_month)
+    SELECT
+        VendorID
+        tpep_pickup_datetime
+        tpep_dropoff_datetime
+        passenger_count
+        trip_distance
+        payment_type
+        tip_amount
+        total_amount
+        date_month
+    FROM partitioned_temp
+;
+
+# Drop temporary table
+DROP TABLE IF EXISTS test.taxi_data_temp;
+```
