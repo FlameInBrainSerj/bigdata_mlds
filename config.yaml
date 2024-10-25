@@ -1,16 +1,16 @@
-external: 91.142.74.206
+external: 176.109.81.243
 
 jump_node:
  name: "team-10-jn"
- ip:   10.10.0.29
+ ip:   192.168.1.42
 name_node:
  name: "team-10-nn"
- ip:   10.10.1.85
+ ip:   192.168.1.43
 data_node_00:
  name: "team-10-dn-00"
- ip:   10.10.1.221
+ ip:   192.168.1.44
 data_node_01:
  name: "team-10-dn-01"
- ip:   10.10.2.79
+ ip:   192.168.1.45
 
 java_home: "/usr/lib/jvm/java-11-openjdk-amd64"

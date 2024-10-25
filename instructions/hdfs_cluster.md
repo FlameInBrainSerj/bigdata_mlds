@@ -58,7 +58,7 @@ wget https://dlcdn.apache.org/hadoop/common/hadoop-3.4.0/hadoop-3.4.0.tar.gz
 ssh $(REMOTE_USER_NAME)@$(name_node.name)
 ```
 
-7. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
+7. Append the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
 
 8. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -88,7 +88,7 @@ exit
 ssh $(REMOTE_USER_NAME)@$(data_node_00.name)
 ```
 
-12. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
+12. Append the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
 
 13. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -118,7 +118,7 @@ exit
 ssh $(REMOTE_USER_NAME)@$(data_node_01.name)
 ```
 
-17. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
+17. Append the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
 
 18. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
