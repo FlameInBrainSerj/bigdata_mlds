@@ -140,17 +140,11 @@ source ~/.profile
 
 23. Create folders for Hive in Hadoop system and give required permissions:
 ```bash
-# Connect to NameNode
-ssh hadoop@$(name_node.name)
-
 # Create foder
 hdfs dfs -mkdir -p user/hive/warehouse
 # Give required permissions
 hdfs dfs -chmod g+w /tmp
 hdfs dfs -chmod g+w user/hive/warehouse
-
-# Return to JumpNode
-exit
 ```
 
 24. Get to the following directory:

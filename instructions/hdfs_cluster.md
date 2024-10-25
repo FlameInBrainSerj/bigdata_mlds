@@ -31,7 +31,7 @@ Let's start!
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 ```
 
-2. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
+2. Append the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
 
 3. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
