@@ -61,7 +61,7 @@ CREATE DATABASE metastore;
 # Create a spcial user for hive
 CREATE USER hive with PASSWORD 'hiveMegaPass';
 # Give all privileges to this user
-GRANT ALL PRIVILEGES ON DATABASE "metastore" TO 'hive';
+GRANT ALL PRIVILEGES ON DATABASE "metastore" TO hive;
 # Make this user the owner of newly created database
 # (required to give enough access)
 ALTER DATABASE metastore OWNER to hive;
@@ -134,14 +134,23 @@ cd ../conf/
 ```bash
 source ~/.profile
 ```
+# TODO:
+!!!!!!Some problems: JumpNode does not have access to HDFS (need to solve it)!!!!!!
+
 
 23. Create folders for Hive in Hadoop system and give required permissions:
 ```bash
+# Connect to NameNode
+ssh hadoop@$(name_node.name)
+
 # Create foder
 hdfs dfs -mkdir -p user/hive/warehouse
 # Give required permissions
 hdfs dfs -chmod g+w /tmp
 hdfs dfs -chmod g+w user/hive/warehouse
+
+# Return to JumpNode
+exit
 ```
 
 24. Get to the following directory:
