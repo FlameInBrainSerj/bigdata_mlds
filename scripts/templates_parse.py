@@ -53,6 +53,9 @@ nginx_names = [
     "dn_00",
     "dn_01",
     "ya",
+    "nm_nn",
+    "nm_00",
+    "nm_01",
     "dh",
 ]
 

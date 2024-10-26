@@ -87,14 +87,19 @@ exit
 ```
 
 11. Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
+12. Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
+13. Copy the content of file _configs/nginx/generated/nm_nn_ from your local machine to the _/etc/nginx/sites-available/nm_nn_ on JumpNode
+14. Copy the content of file _configs/nginx/generated/nm_00_ from your local machine to the _/etc/nginx/sites-available/nm_00_ on JumpNode
+15. Copy the content of file _configs/nginx/generated/nm_01_ from your local machine to the _/etc/nginx/sites-available/nm_01_ on JumpNode
 
-12. Copy the content of file _configs/nginx/generated/dh_ from your local machine to the _/etc/nginx/sites-available/dh_ on JumpNode
-
-13. Create the links and restart the nginx
+16. Create the links and restart the nginx
 ```bash
 # Create the links
 sudo ln -s /etc/nginx/sites-available/ya /etc/nginx/sites-enabled/ya
 sudo ln -s /etc/nginx/sites-available/dh /etc/nginx/sites-enabled/dh
+sudo ln -s /etc/nginx/sites-available/nm_nn /etc/nginx/sites-enabled/nm_nn
+sudo ln -s /etc/nginx/sites-available/nm_00 /etc/nginx/sites-enabled/nm_00
+sudo ln -s /etc/nginx/sites-available/nm_01 /etc/nginx/sites-enabled/nm_01
 
 # Restart the nginx
 sudo systemctl reload nginx
@@ -104,9 +109,12 @@ The setup is finished!
 
 Now you can access:
 - YARN service interface by: https://\$(external):8088/
-- HistorServer service interface by: https://\$(external):19888/
+- NodeManager for DataNode on NameNode service interface by: https://\$(external):8042/
+- NodeManager for DataNode on DataNode0 service interface by: https://\$(external):8043/
+- NodeManager for DataNode on DataNode1 service interface by: https://\$(external):8044/
+- HistoryServer service interface by: https://\$(external):19888/
 
-To stop the YARN and HistorServer, do the following:
+17. To stop the YARN and HistorServer, do the following:
 ```bash
 # You are currently on the JumpNode since last step
 
