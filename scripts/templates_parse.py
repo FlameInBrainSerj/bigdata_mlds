@@ -48,6 +48,7 @@ hadoop_names = [
 
 nginx_names = [
     "nn",
+    "snn",
     "dn_nn",
     "dn_00",
     "dn_01",

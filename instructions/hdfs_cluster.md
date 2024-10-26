@@ -308,14 +308,17 @@ exit
 ```
 
 43. Copy the content of file _configs/nginx/generated/nn_ from your local machine to the _/etc/nginx/sites-available/nn_ on JumpNode
-44. Copy the content of file _configs/nginx/generated/dn_nn_ from your local machine to the _/etc/nginx/sites-available/dn_nn_ on JumpNode
-45. Copy the content of file _configs/nginx/generated/dn_00_ from your local machine to the _/etc/nginx/sites-available/dn_00_ on JumpNode
-46. Copy the content of file _configs/nginx/generated/dn_01_ from your local machine to the _/etc/nginx/sites-available/dn_01_ on JumpNode
+44. Copy the content of file _configs/nginx/generated/snn_ from your local machine to the _/etc/nginx/sites-available/snn_ on JumpNode
+45. Copy the content of file _configs/nginx/generated/dn_nn_ from your local machine to the _/etc/nginx/sites-available/dn_nn_ on JumpNode
+46. Copy the content of file _configs/nginx/generated/dn_00_ from your local machine to the _/etc/nginx/sites-available/dn_00_ on JumpNode
+47. Copy the content of file _configs/nginx/generated/dn_01_ from your local machine to the _/etc/nginx/sites-available/dn_01_ on JumpNode
 
-47. Create the link and restart the nginx
+48. Create the link and restart the nginx
 ```bash
 # Create the link for nn
 sudo ln -s /etc/nginx/sites-available/nn /etc/nginx/sites-enabled/nn
+# Create the link for snn
+sudo ln -s /etc/nginx/sites-available/snn /etc/nginx/sites-enabled/snn
 # Create the link for dn_nn
 sudo ln -s /etc/nginx/sites-available/dn_nn /etc/nginx/sites-enabled/dn_nn
 # Create the link for dn_00
@@ -331,11 +334,12 @@ The setup is finished!
 
 Now you can access:
 - Hadoop service interface by: https://\$(external):9870/
+- SecondaryNameNode interface by: https://\$(external):9868/
 - DataNode (on NameNode) interface by: https://\$(external):9864/
 - DataNode0 interface by: https://\$(external):9865/
 - DataNode1 interface by: https://\$(external):9866/
 
-48. To stop the cluster, do the following:
+49. To stop the cluster, do the following:
 ```bash
 # You are currently on the JumpNode since last step
 
