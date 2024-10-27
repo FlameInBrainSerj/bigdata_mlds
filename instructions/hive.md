@@ -101,44 +101,64 @@ sudo apt install postgresql-client-16
 sudo -i -u hadoop
 ```
 
-15. Run the following command and wait till hive package is downloaded:
+15. Unarchive hadoop package on JumpNode since previous guide:
+```bash
+tar -xvzf hadoop-3.4.0.tar.gz
+```
+
+16. Connect to NameNode, transfer all modified hadoop configs to JumpNode and return to JumpNode:
+```bash
+# Connect to NameNode
+ssh hadoop@$(name_node.name)
+
+# Get to the hadoop configs directory
+cd hadoop-3.4.0/etc/hadoop
+
+# Transfer all modified hadoop configs to JumpNode
+scp hadoop-env.sh $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+scp core-site.xml $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+scp hdfs-site.xml $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+scp workers $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+
+# Return to JumpNode
+exit
+```
+
+17. Run the following command and wait till hive package is downloaded:
 ```bash
 wget https://dlcdn.apache.org/hive/hive-4.0.1/apache-hive-4.0.1-bin.tar.gz
 ```
 
-16. Unarchive hive package:
+18. Unarchive hive package:
 ```bash
 tar -xvzf apache-hive-4.0.1-bin.tar.gz
 ```
 
-17. Get to the following directory:
+19. Get to the following directory:
 ```bash
 cd apache-hive-4.0.1-bin/lib/
 ```
 
-18. Install JDBC driver to allow hive to connect to postgresql:
+20. Install JDBC driver to allow hive to connect to postgresql:
 ```bash
 wget https://jdbc.postgresql.org/download/postgresql-42.7.4.jar
 ```
 
-19. Get to the following directory:
+21. Get to the following directory:
 ```bash
 cd ../conf/
 ```
 
-20. Copy the content of file _configs/hadoop/generated/hive-site.xml_ from your local machine to the _hive-site.xml_ on JumpNode in the current directory
+22. Copy the content of file _configs/hadoop/generated/hive-site.xml_ from your local machine to the _hive-site.xml_ on JumpNode in the current directory
 
-21. Copy the content of file _configs/hadoop/generated/jn\_.profile_ from your local machine to the _~/.profile_ on JumpNode
+23. Copy the content of file _configs/hadoop/generated/jn\_.profile_ from your local machine to the _~/.profile_ on JumpNode
 
-22. Activate ~/.profile:
+24. Activate ~/.profile:
 ```bash
 source ~/.profile
 ```
-# TODO:
-!!!!!!Some problems: JumpNode does not have access to HDFS (need to solve it)!!!!!!
 
-
-23. Create folders for Hive in Hadoop system and give required permissions:
+25. Create folders for Hive in Hadoop system and give required permissions:
 ```bash
 # Create foder
 hdfs dfs -mkdir -p user/hive/warehouse
@@ -147,31 +167,32 @@ hdfs dfs -chmod g+w /tmp
 hdfs dfs -chmod g+w user/hive/warehouse
 ```
 
-24. Get to the following directory:
+26. Get to the following directory:
 ```bash
 cd ../
 ```
 
-25. Init Hive schema
+27. Init Hive schema
 ```bash
 bin/schematool -dbType postgres -initSchema
 ```
 
-26. Start the Hive
+28. Start the Hive
 ```bash
 hive --hiveconf hive.server2.enable.doAs=false --hiveconf hive.security.authorization.enabled=false --service hiveserver2 1>> /tmp/hs2.log 2>> /tmp/hs2.log &
 ```
 
-27. Let's try to connect to beeline (Hive CLI):
+29. Let's try to connect to beeline (Hive CLI):
 ```bash
 beeline -u jdbc:hive2://$(jump_node.name):5433
 ```
 
-28. Create test database for furter usage in beeline and exit the CLI:
+30. Create test database for furter usage in beeline and exit the CLI:
 ```bash
 CREATE DATABASE test;
 
-\q
+# Exit beeline
+!q
 ```
 
 The setup is finished!
@@ -183,26 +204,30 @@ Now as we have Hive set, we can enrich our Hadoop system with data and store it 
 
 Data can be found on Yandex Disk by following link: [data](https://disk.yandex.ru/d/V01PHJaNheU_pg)
 
-29. Create folder in hdfs for input data and give required permissions:
+31. Create folder in hdfs for input data and give required permissions:
 ```bash
 # Since last step, you are currently on JumpNode under hadoop user
 hdfs dfs -mkdir /input
 hdfs dfs -chmod g+w /input
 ```
 
-30. Put downloaded data to HDFS:
+32. Put downloaded data to HDFS:
 ```bash
+# Put data to HDFS
 hdfs dfs -put path/to/data/hadoop_data_taxi.csv /input
+
+# Get info about the data
+hdfs fsck /input/hadoop_data_taxi.csv
 ```
 
 Now let's transform this file to relational data.
 
-31. Connect to beeline (Hive CLI):
+33. Connect to beeline (Hive CLI):
 ```bash
 beeline -u jdbc:hive2://$(jump_node.name):5433
 ```
 
-32. Run the following commands:
+34. Run the following commands:
 ```bash
 # Use earlier created database
 USE test;
@@ -220,19 +245,19 @@ CREATE TABLE IF NOT EXISTS test.taxi_data_temp (
     date_month                  STRING
 )
 ROW FORMAT DELIMITED
-FIELDS TERMINATED BY '|'
+FIELDS TERMINATED BY '\t'
 ;
 
 # Load data to Hive
-LOAD DATA INPATH 'input/hadoop_data_taxi.csv' INTO TABLE test.taxi_data_temp;
+LOAD DATA INPATH '/input/hadoop_data_taxi.csv' INTO TABLE test.taxi_data_temp;
 ```
 
-33. Run typical SQL command on newly created table (just for testing purposes):
+35. Run typical SQL command on newly created table (just for testing purposes):
 ```bash
-SELECT COUNT(*) form test.taxi_data;
+SELECT COUNT(*) FROM test.taxi_data_temp;
 ```
 
-34. It's better to store data in partitioned format, so, let's do so:
+36. It's better to store data in partitioned format, so, let's do so:
 ```bash
 # Create table with partitioning
 CREATE TABLE IF NOT EXISTS test.taxi_data_partitioned (
@@ -243,30 +268,34 @@ CREATE TABLE IF NOT EXISTS test.taxi_data_partitioned (
     trip_distance               DECIMAL(5, 2),
     payment_type                INT,
     tip_amount                  DECIMAL(5, 2),
-    total_amount                DECIMAL(7, 2),
-    date_month                  STRING
+    total_amount                DECIMAL(7, 2)
 )
 PARTITIONED BY (date_month STRING)
 ROW FORMAT DELIMITED
-FIELDS TERMINATED BY '|'
+FIELDS TERMINATED BY '\t'
 ;
 
 # Load data to this table from temporary table
-INSERT OVERWRITE TABLE taxi_data_partitioned
+INSERT OVERWRITE TABLE test.taxi_data_partitioned
 PARTITION(date_month)
     SELECT
-        VendorID
-        tpep_pickup_datetime
-        tpep_dropoff_datetime
-        passenger_count
-        trip_distance
-        payment_type
-        tip_amount
-        total_amount
+        VendorID,
+        tpep_pickup_datetime,
+        tpep_dropoff_datetime,
+        passenger_count,
+        trip_distance,
+        payment_type,
+        tip_amount,
+        total_amount,
         date_month
-    FROM partitioned_temp
+    FROM test.taxi_data_temp
 ;
 
 # Drop temporary table
 DROP TABLE IF EXISTS test.taxi_data_temp;
+
+# Exit beeline
+!q
 ```
+
+Now data is stored in HDFS with Hive in partitioned format!

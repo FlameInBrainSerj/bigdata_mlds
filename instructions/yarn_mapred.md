@@ -114,7 +114,7 @@ Now you can access:
 - NodeManager for DataNode on DataNode1 service interface by: https://\$(external):8044/
 - HistoryServer service interface by: https://\$(external):19888/
 
-17. To stop the YARN and HistorServer, do the following:
+17. To stop the YARN and HistoryServer, do the following:
 ```bash
 # You are currently on the JumpNode since last step
 
