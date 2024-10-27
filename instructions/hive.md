@@ -78,7 +78,6 @@ exit
 ```
 
 9. Copy the content of file _configs/postgres/generated/postgresql.conf_ from your local machine to the _/etc/postgresql/16/main/postgresql.conf_ on NameNode
-
 10. Copy the content of file _configs/postgres/generated/pg_hba.conf_ from your local machine to the _/etc/postgresql/16/main/pg_hba.conf_ on NameNode
 
 11. Restart the Posttgresl:
