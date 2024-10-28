@@ -34,15 +34,16 @@ def parse_xml(templates_path, generated_path, name):
 
 
 hadoop_names = [
+    "hosts",
+    ".profile",
+    "jn_.profile",
+    "sudoers",
+    "hadoop-env.sh",
     "core-site.xml",
     "hdfs-site.xml",
     "mapred-site.xml",
     "yarn-site.xml",
     "workers",
-    "hadoop-env.sh",
-    ".profile",
-    "hosts",
-    "jn_.profile",
     "hive-site.xml",
 ]
 
