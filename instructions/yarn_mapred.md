@@ -41,6 +41,17 @@ Connect to NameNode:
 ssh hadoop@$(name_node.name)
 ```
 
+Please ensure that your hadoop instance is stopped before proceeding. If you followed the first instruction till the end, it should be already stopped. Otherwise:
+
+```bash
+# You are currently on the NameNode since last step
+cd hadoop-3.4.0/
+# Stop the Hadoop by running the command below
+sbin/stop-dfs.sh
+# Return back
+cd ..
+```
+
 Get to the following directory:
 ```bash
 cd hadoop-3.4.0/etc/hadoop
@@ -68,9 +79,9 @@ Get to the /hadoop-3.4.0 directory:
 cd ../../
 ```
 
-Start the YARN by running the following:
+Start Hadoop and YARN by running the following:
 ```bash
-sbin/start-yarn.sh
+sbin/start-dfs.sh
 ```
 
 Start the HistoryServer by running the following:
@@ -86,7 +97,7 @@ exit
 exit
 ```
 
-Create the file _/etc/nginx/sites-available/ya_ on JumpNode and copy the content of file _configs/nginx/generated/nn_ from your local machine to it
+Create the file _/etc/nginx/sites-available/ya_ on JumpNode and copy the content of file _configs/nginx/generated/ya_ from your local machine to it
 
 Create the file _/etc/nginx/sites-available/dh_ on JumpNode and copy the content of file _configs/nginx/generated/dh_ from your local machine to it
 
@@ -133,3 +144,5 @@ mapred --daemon stop historyserver
 # Stop the YARN by running the command below
 sbin/stop-yarn.sh
 ```
+
+For instructions on how to stop the Haddop instance please see the first instruction.
