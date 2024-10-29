@@ -32,6 +32,7 @@ ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 ```
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
+
 Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on JumpNode
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
@@ -63,6 +64,7 @@ ssh $(REMOTE_USER_NAME)@$(name_node.name)
 ```
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
+
 Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on NameNode
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
@@ -97,6 +99,7 @@ ssh $(REMOTE_USER_NAME)@$(data_node_00.name)
 ```
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
+
 Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode0
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
@@ -131,6 +134,7 @@ ssh $(REMOTE_USER_NAME)@$(data_node_01.name)
 ```
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
+
 Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode1
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
@@ -323,9 +327,13 @@ exit
 ```
 
 Create the file _/etc/nginx/sites-available/nn_ on JumpNode and copy the content of file _configs/nginx/generated/nn_ from your local machine to it
+
 Create the file _/etc/nginx/sites-available/snn_ on JumpNode and copy the content of file _configs/nginx/generated/snn_ from your local machine to it
+
 Create the file _/etc/nginx/sites-available/dn_nn_ on JumpNode and copy the content of file _configs/nginx/generated/dn_nn_ from your local machine to it
+
 Create the file _/etc/nginx/sites-available/dn_00_ on JumpNode and copy the content of file _configs/nginx/generated/dn_00_ from your local machine to it
+
 Create the file _/etc/nginx/sites-available/dn_01_ on JumpNode and copy the content of file _configs/nginx/generated/dn_01_ from your local machine to it
 
 Create the link and restart the nginx
