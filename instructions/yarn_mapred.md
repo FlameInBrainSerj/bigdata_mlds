@@ -124,11 +124,11 @@ sudo systemctl reload nginx
 The setup is finished!
 
 Now you can access:
-- YARN service interface by: https://\$(external):8088/
-- NodeManager for DataNode on NameNode service interface by: https://\$(external):8042/
-- NodeManager for DataNode on DataNode0 service interface by: https://\$(external):8043/
-- NodeManager for DataNode on DataNode1 service interface by: https://\$(external):8044/
-- HistoryServer service interface by: https://\$(external):19888/
+- YARN service interface by: http://\$(external):8088/
+- NodeManager for DataNode on NameNode service interface by: http://\$(external):8042/
+- NodeManager for DataNode on DataNode0 service interface by: http://\$(external):8043/
+- NodeManager for DataNode on DataNode1 service interface by: http://\$(external):8044/
+- HistoryServer service interface by: http://\$(external):19888/
 
 To stop the YARN and HistoryServer, do the following:
 ```bash
