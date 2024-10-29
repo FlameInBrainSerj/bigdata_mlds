@@ -356,11 +356,11 @@ sudo systemctl reload nginx
 The setup is finished!
 
 Now you can access:
-- Hadoop service interface by: https://\$(external):9870/
-- SecondaryNameNode interface by: https://\$(external):9868/
-- DataNode (on NameNode) interface by: https://\$(external):9864/
-- DataNode0 interface by: https://\$(external):9865/
-- DataNode1 interface by: https://\$(external):9866/
+- Hadoop service interface by: http://\$(external):9870/
+- SecondaryNameNode interface by: http://\$(external):9868/
+- DataNode (on NameNode) interface by: http://\$(external):9864/
+- DataNode0 interface by: http://\$(external):9865/
+- DataNode1 interface by: http://\$(external):9866/
 
 To stop the cluster, do the following:
 ```bash
