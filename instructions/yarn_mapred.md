@@ -86,11 +86,11 @@ exit
 exit
 ```
 
-Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
-Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
-Copy the content of file _configs/nginx/generated/nm_nn_ from your local machine to the _/etc/nginx/sites-available/nm_nn_ on JumpNode
-Copy the content of file _configs/nginx/generated/nm_00_ from your local machine to the _/etc/nginx/sites-available/nm_00_ on JumpNode
-Copy the content of file _configs/nginx/generated/nm_01_ from your local machine to the _/etc/nginx/sites-available/nm_01_ on JumpNode
+Create the file _/etc/nginx/sites-available/ya_ on JumpNode and copy the content of file _configs/nginx/generated/nn_ from your local machine to it
+Create the file _/etc/nginx/sites-available/dh_ on JumpNode and copy the content of file _configs/nginx/generated/dh_ from your local machine to it
+Create the file _/etc/nginx/sites-available/nm_nn_ on JumpNode and copy the content of file _configs/nginx/generated/nm_nn_ from your local machine to it
+Create the file _/etc/nginx/sites-available/nm_00_ on JumpNode and copy the content of file _configs/nginx/generated/nm_00_ from your local machine to it
+Create the file _/etc/nginx/sites-available/nm_01_ on JumpNode and copy the content of file _configs/nginx/generated/nm_01_ from your local machine to it
 
 Create the links and restart the nginx
 ```bash
