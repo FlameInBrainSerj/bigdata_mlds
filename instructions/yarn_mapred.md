@@ -82,6 +82,7 @@ cd ../../
 Start Hadoop and YARN by running the following:
 ```bash
 sbin/start-dfs.sh
+sbin/start-yarn.sh
 ```
 
 Start the HistoryServer by running the following:
@@ -145,4 +146,4 @@ mapred --daemon stop historyserver
 sbin/stop-yarn.sh
 ```
 
-For instructions on how to stop the Haddop instance please see the first instruction.
+For instructions on how to stop the Hadoop instance please see the first instruction.
