@@ -160,10 +160,10 @@ source ~/.profile
 25. Create folders for Hive in Hadoop system and give required permissions:
 ```bash
 # Create foder
-hdfs dfs -mkdir -p user/hive/warehouse
+hdfs dfs -mkdir -p /user/hive/warehouse
 # Give required permissions
 hdfs dfs -chmod g+w /tmp
-hdfs dfs -chmod g+w user/hive/warehouse
+hdfs dfs -chmod g+w /user/hive/warehouse
 ```
 
 26. Get to the following directory:
