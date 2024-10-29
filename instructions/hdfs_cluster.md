@@ -31,8 +31,8 @@ Connect to JumpNode:
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 ```
 
-Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
-Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on JumpNode
+Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
+Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on JumpNode
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -62,8 +62,8 @@ Connect to NameNode:
 ssh $(REMOTE_USER_NAME)@$(name_node.name)
 ```
 
-Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
-Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on NameNode
+Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
+Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on NameNode
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -96,8 +96,8 @@ Connect to DataNode0:
 ssh $(REMOTE_USER_NAME)@$(data_node_00.name)
 ```
 
-Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
-Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode0
+Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
+Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode0
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -130,8 +130,8 @@ Connect to DataNode1:
 ssh $(REMOTE_USER_NAME)@$(data_node_01.name)
 ```
 
-Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
-Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode1
+Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
+Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode1
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -225,7 +225,7 @@ Connect to NameNode and switch to hadoop user:
 ssh hadoop@$(name_node.name)
 ```
 
-Copy the content of file _configs/hadoop/generated/.profile_ from your local machine to the _~/.profile_ on NameNode
+Replace the content of file _configs/hadoop/generated/.profile_ from your local machine to the _~/.profile_ on NameNode
 
 Activate ~/.profile:
 ```bash
@@ -265,7 +265,7 @@ Get to the following directory:
 cd hadoop-3.4.0/etc/hadoop
 ```
 
-Copy the content of file _configs/hadoop/generated/hadoop-env.sh_ from your local machine to the _hadoop-env.sh_ on NameNode to the current directory
+Replace the content of file _configs/hadoop/generated/hadoop-env.sh_ from your local machine to the _hadoop-env.sh_ on NameNode to the current directory
 
 Transfer the file to all other nodes:
 ```bash
@@ -275,11 +275,11 @@ scp hadoop-env.sh $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp hadoop-env.sh $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 ```
 
-Copy the content of file _configs/hadoop/generated/core-site.xml_ from your local machine to the _core-site.xml_ on NameNode to the current directory
+Replace the content of file _configs/hadoop/generated/core-site.xml_ from your local machine to the _core-site.xml_ on NameNode to the current directory
 
-Copy the content of file _configs/hadoop/generated/hdfs-site.xml_ from your local machine to the _hdfs-site.xml_ on NameNode to the current directory
+Replace the content of file _configs/hadoop/generated/hdfs-site.xml_ from your local machine to the _hdfs-site.xml_ on NameNode to the current directory
 
-Copy the content of file _configs/hadoop/generated/workers_ from your local machine to the _workers_ on NameNode to the current directory
+Replace the content of file _configs/hadoop/generated/workers_ from your local machine to the _workers_ on NameNode to the current directory
 
 Transfer all the files to all other nodes:
 ```bash

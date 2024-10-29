@@ -46,9 +46,9 @@ Get to the following directory:
 cd hadoop-3.4.0/etc/hadoop
 ```
 
-Copy the content of file _configs/hadoop/generated/mapred-site.xml_ from your local machine to the _mapred-site.xml_ on NameNode to the current directory
+Replace the content of file _configs/hadoop/generated/mapred-site.xml_ from your local machine to the _mapred-site.xml_ on NameNode to the current directory
 
-Copy the content of file _configs/hadoop/generated/yarn-site.xml_ from your local machine to the _yarn-site.xml_ on NameNode to the current directory
+Replace the content of file _configs/hadoop/generated/yarn-site.xml_ from your local machine to the _yarn-site.xml_ on NameNode to the current directory
 
 Transfer all the files to all other nodes:
 ```bash
