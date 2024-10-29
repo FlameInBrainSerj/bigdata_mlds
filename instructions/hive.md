@@ -72,12 +72,13 @@ Exit the CLI:
 \q
 ```
 
-Switch back to user team:
+Switch back to user REMOTE_USER_NAME:
 ```bash
 exit
 ```
 
 Replace the content of file _configs/postgres/generated/postgresql.conf_ from your local machine to the _/etc/postgresql/16/main/postgresql.conf_ on NameNode
+
 Replace the content of file _configs/postgres/generated/pg_hba.conf_ from your local machine to the _/etc/postgresql/16/main/pg_hba.conf_ on NameNode
 
 Restart the Posttgresl:
@@ -148,7 +149,7 @@ Get to the following directory:
 cd ../conf/
 ```
 
-Replace the content of file _configs/hadoop/generated/hive-site.xml_ from your local machine to the _hive-site.xml_ on JumpNode in the current directory
+Create _hive-site.xml_ on JumpNode in the current directory and copy the content of file _configs/hadoop/generated/hive-site.xml_ from your local machine to it
 
 Replace the content of file _configs/hadoop/generated/jn\_.profile_ from your local machine to the _~/.profile_ on JumpNode
 
@@ -197,7 +198,7 @@ CREATE DATABASE test;
 The setup is finished!
 
 Now you can access:
-- Hive service interface by: https://\$(external):10002/
+- Hive service interface by: http://\$(external):10002/
 
 Now as we have Hive set, we can enrich our Hadoop system with data and store it in SQL-like form! (finally :))
 
