@@ -26,15 +26,15 @@ ssh team@91.142.74.206
 
 Let's start!
 
-1. Connect to JumpNode:
+Connect to JumpNode:
 ```bash
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 ```
 
-2. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
-2. Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on JumpNode
+Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
+Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on JumpNode
 
-3. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
+Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
@@ -44,7 +44,7 @@ sudo usermod -aG sudo hadoop
 sudo -i -u hadoop
 ```
 
-4. Generate SSH key (let's name this key SSH_JUMPNODE) and save it for further usage:
+Generate SSH key (let's name this key SSH_JUMPNODE) and save it for further usage:
 ```bash
 ssh-keygen # Then SSH key will be created with certain ssh_id
 
@@ -52,20 +52,20 @@ ssh-keygen # Then SSH key will be created with certain ssh_id
 cat .ssh/$(ssh_id).pub # Copy and save this key
 ```
 
-5. Run the following command and wait till hadoop package is downloaded:
+Run the following command and wait till hadoop package is downloaded:
 ```bash
 wget https://dlcdn.apache.org/hadoop/common/hadoop-3.4.0/hadoop-3.4.0.tar.gz
 ```
 
-6. Connect to NameNode:
+Connect to NameNode:
 ```bash
 ssh $(REMOTE_USER_NAME)@$(name_node.name)
 ```
 
-7. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
-7. Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on NameNode
+Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
+Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on NameNode
 
-8. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
+Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
@@ -75,7 +75,7 @@ sudo usermod -aG sudo hadoop
 sudo -i -u hadoop
 ```
 
-9. Generate SSH key (let's name this key SSH_NAMENODE) and save it for further usage:
+Generate SSH key (let's name this key SSH_NAMENODE) and save it for further usage:
 ```bash
 ssh-keygen # Then SSH key will be created with certain ssh_id
 
@@ -83,7 +83,7 @@ ssh-keygen # Then SSH key will be created with certain ssh_id
 cat .ssh/$(ssh_id).pub # Copy and save this key
 ```
 
-10. Return to JumpNode by running:
+Return to JumpNode by running:
 ```bash
 # Exit to user $(REMOTE_USER_NAME) on NameNode
 exit
@@ -91,15 +91,15 @@ exit
 exit
 ```
 
-11. Connect to DataNode0:
+Connect to DataNode0:
 ```bash
 ssh $(REMOTE_USER_NAME)@$(data_node_00.name)
 ```
 
-12. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
-12. Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode0
+Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
+Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode0
 
-13. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
+Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
@@ -109,7 +109,7 @@ sudo usermod -aG sudo hadoop
 sudo -i -u hadoop
 ```
 
-14. Generate SSH key (let's name this key SSH_DATANODE0) and save it for further usage:
+Generate SSH key (let's name this key SSH_DATANODE0) and save it for further usage:
 ```bash
 ssh-keygen # Then SSH key will be created with certain ssh_id
 
@@ -117,7 +117,7 @@ ssh-keygen # Then SSH key will be created with certain ssh_id
 cat .ssh/$(ssh_id).pub # Copy and save this key
 ```
 
-15. Return to JumpNode by running:
+Return to JumpNode by running:
 ```bash
 # Exit to user $(REMOTE_USER_NAME) on DataNode0
 exit
@@ -125,15 +125,15 @@ exit
 exit
 ```
 
-16. Connect to DataNode1:
+Connect to DataNode1:
 ```bash
 ssh $(REMOTE_USER_NAME)@$(data_node_01.name)
 ```
 
-12. Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
-12. Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode1
+Copy the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
+Copy the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode1
 
-18. Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
+Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
@@ -143,7 +143,7 @@ sudo usermod -aG sudo hadoop
 sudo -i -u hadoop
 ```
 
-19. Generate SSH key (let's name this key SSH_DATANODE1) and save it for further usage:
+Generate SSH key (let's name this key SSH_DATANODE1) and save it for further usage:
 ```bash
 ssh-keygen # Then SSH key will be created with certain ssh_id
 
@@ -151,7 +151,7 @@ ssh-keygen # Then SSH key will be created with certain ssh_id
 cat .ssh/$(ssh_id).pub # Copy and save this key
 ```
 
-20. Return to JumpNode by running:
+Return to JumpNode by running:
 ```bash
 # Exit to user $(REMOTE_USER_NAME) on DataNode1
 exit
@@ -159,7 +159,7 @@ exit
 exit
 ```
 
-21. Open the file with authorized ssh keys and pass all newly created ssh keys:
+Open the file with authorized ssh keys and pass all newly created ssh keys:
 ```bash
 nano .ssh/authorized_keys
 ```
@@ -172,7 +172,7 @@ $(SSH_DATANODE1)
 # All these keys must be pasted into the end of the file
 ```
 
-22. The with ssh keys and Hadoop package must be copied to the all other nodes:
+The with ssh keys and Hadoop package must be copied to the all other nodes:
 ```bash
 # Paste to NameNode
 scp .ssh/authorized_keys $(name_node.name):/home/hadoop/.ssh/
@@ -189,7 +189,7 @@ scp hadoop-3.4.0.tar.gz $(data_node_00.name):/home/hadoop/
 scp hadoop-3.4.0.tar.gz $(data_node_01.name):/home/hadoop/
 ```
 
-23. Connect to NameNode, unarchive hadoop package and return to JumpNode:
+Connect to NameNode, unarchive hadoop package and return to JumpNode:
 ```bash
 # Connect to NameNode
 ssh hadoop@$(name_node.name)
@@ -199,7 +199,7 @@ tar -xvzf hadoop-3.4.0.tar.gz
 exit
 ```
 
-24. Connect to DataNode0, unarchive hadoop package and return to JumpNode:
+Connect to DataNode0, unarchive hadoop package and return to JumpNode:
 ```bash
 # Connect to DataNode0
 ssh hadoop@$(data_node_00.name)
@@ -209,7 +209,7 @@ tar -xvzf hadoop-3.4.0.tar.gz
 exit
 ```
 
-25. Connect to DataNode1, unarchive hadoop package and return to JumpNode:
+Connect to DataNode1, unarchive hadoop package and return to JumpNode:
 ```bash
 # Connect to DataNode1
 ssh hadoop@$(data_node_01.name)
@@ -219,20 +219,20 @@ tar -xvzf hadoop-3.4.0.tar.gz
 exit
 ```
 
-26. Connect to NameNode and switch to hadoop user:
+Connect to NameNode and switch to hadoop user:
 ```bash
 # Connect to NameNode
 ssh hadoop@$(name_node.name)
 ```
 
-27. Copy the content of file _configs/hadoop/generated/.profile_ from your local machine to the _~/.profile_ on NameNode
+Copy the content of file _configs/hadoop/generated/.profile_ from your local machine to the _~/.profile_ on NameNode
 
-28. Activate ~/.profile:
+Activate ~/.profile:
 ```bash
 source ~/.profile
 ```
 
-29. Transfer the file to all other nodes:
+Transfer the file to all other nodes:
 ```bash
 # Paste to DataNode0
 scp ~/.profile $(data_node_00.name):/home/hadoop
@@ -240,7 +240,7 @@ scp ~/.profile $(data_node_00.name):/home/hadoop
 scp ~/.profile $(data_node_01.name):/home/hadoop
 ```
 
-30. Connect to DataNode0, activate ~/.profile and return to NameNode:
+Connect to DataNode0, activate ~/.profile and return to NameNode:
 ```bash
 # Connect to DataNode0
 ssh hadoop@$(data_node_00.name)
@@ -250,7 +250,7 @@ source ~/.profile
 exit
 ```
 
-31. Connect to DataNode1, activate ~/.profile and return to NameNode:
+Connect to DataNode1, activate ~/.profile and return to NameNode:
 ```bash
 # Connect to DataNode1
 ssh hadoop@$(data_node_01.name)
@@ -260,14 +260,14 @@ source ~/.profile
 exit
 ```
 
-32. Get to the following directory:
+Get to the following directory:
 ```bash
 cd hadoop-3.4.0/etc/hadoop
 ```
 
-33. Copy the content of file _configs/hadoop/generated/hadoop-env.sh_ from your local machine to the _hadoop-env.sh_ on NameNode to the current directory
+Copy the content of file _configs/hadoop/generated/hadoop-env.sh_ from your local machine to the _hadoop-env.sh_ on NameNode to the current directory
 
-34. Transfer the file to all other nodes:
+Transfer the file to all other nodes:
 ```bash
 # Paste to DataNode0
 scp hadoop-env.sh $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
@@ -275,14 +275,13 @@ scp hadoop-env.sh $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp hadoop-env.sh $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 ```
 
-35. Copy the content of file _configs/hadoop/generated/core-site.xml_ from your local machine to the _core-site.xml_ on NameNode to the current directory
+Copy the content of file _configs/hadoop/generated/core-site.xml_ from your local machine to the _core-site.xml_ on NameNode to the current directory
 
-36. Copy the content of file _configs/hadoop/generated/hdfs-site.xml_ from your local machine to the _hdfs-site.xml_ on NameNode to the current directory
+Copy the content of file _configs/hadoop/generated/hdfs-site.xml_ from your local machine to the _hdfs-site.xml_ on NameNode to the current directory
 
-37. Copy the content of file _configs/hadoop/generated/workers_ from your local machine to the _workers_ on NameNode to the current directory
+Copy the content of file _configs/hadoop/generated/workers_ from your local machine to the _workers_ on NameNode to the current directory
 
-
-38. Transfer all the files to all other nodes:
+Transfer all the files to all other nodes:
 ```bash
 # Paste core-site.xml to DataNode0
 scp core-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
@@ -300,22 +299,22 @@ scp workers $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp workers $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 ```
 
-39. Get to the /hadoop-3.4.0 directory:
+Get to the /hadoop-3.4.0 directory:
 ```bash
 cd ../../
 ```
 
-40. Format the namenode:
+Format the namenode:
 ```bash
 bin/hdfs namenode -format
 ```
 
-41. Start the Hadoop by running the following:
+Start the Hadoop by running the following:
 ```bash
 sbin/start-dfs.sh
 ```
 
-42. Return to JumpNode:
+Return to JumpNode:
 ```bash
 # Return to JumpNode
 exit
@@ -323,13 +322,13 @@ exit
 exit
 ```
 
-43. Copy the content of file _configs/nginx/generated/nn_ from your local machine to the _/etc/nginx/sites-available/nn_ on JumpNode
-44. Copy the content of file _configs/nginx/generated/snn_ from your local machine to the _/etc/nginx/sites-available/snn_ on JumpNode
-45. Copy the content of file _configs/nginx/generated/dn_nn_ from your local machine to the _/etc/nginx/sites-available/dn_nn_ on JumpNode
-46. Copy the content of file _configs/nginx/generated/dn_00_ from your local machine to the _/etc/nginx/sites-available/dn_00_ on JumpNode
-47. Copy the content of file _configs/nginx/generated/dn_01_ from your local machine to the _/etc/nginx/sites-available/dn_01_ on JumpNode
+Copy the content of file _configs/nginx/generated/nn_ from your local machine to the _/etc/nginx/sites-available/nn_ on JumpNode
+Copy the content of file _configs/nginx/generated/snn_ from your local machine to the _/etc/nginx/sites-available/snn_ on JumpNode
+Copy the content of file _configs/nginx/generated/dn_nn_ from your local machine to the _/etc/nginx/sites-available/dn_nn_ on JumpNode
+Copy the content of file _configs/nginx/generated/dn_00_ from your local machine to the _/etc/nginx/sites-available/dn_00_ on JumpNode
+Copy the content of file _configs/nginx/generated/dn_01_ from your local machine to the _/etc/nginx/sites-available/dn_01_ on JumpNode
 
-48. Create the link and restart the nginx
+Create the link and restart the nginx
 ```bash
 # Create the link for nn
 sudo ln -s /etc/nginx/sites-available/nn /etc/nginx/sites-enabled/nn
@@ -355,7 +354,7 @@ Now you can access:
 - DataNode0 interface by: https://\$(external):9865/
 - DataNode1 interface by: https://\$(external):9866/
 
-49. To stop the cluster, do the following:
+To stop the cluster, do the following:
 ```bash
 # You are currently on the JumpNode since last step
 

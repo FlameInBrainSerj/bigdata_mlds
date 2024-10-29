@@ -28,33 +28,33 @@ ssh team@91.142.74.206
 
 Let's start!
 
-1. Connect to JumpNode:
+Connect to JumpNode:
 ```bash
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 ```
 
-2. Connect to NameNode:
+Connect to NameNode:
 ```bash
 # And pass REMOTE_USER_PASS after being asked to do so
 ssh $(REMOTE_USER_NAME)@$(name_node.name)
 ```
 
-3. Install postgresql-16:
+Install postgresql-16:
 ```bash
 sudo apt install postgresql-16
 ```
 
-4. Switch to Postgres user:
+Switch to Postgres user:
 ```bash
 sudo -i -u postgres
 ```
 
-5. Enter Postgresql CLI:
+Enter Postgresql CLI:
 ```bash
 psql
 ```
 
-6. Run the following commands:
+Run the following commands:
 ```bash
 # Create a database for metadata
 CREATE DATABASE metastore;
@@ -67,45 +67,45 @@ GRANT ALL PRIVILEGES ON DATABASE "metastore" TO hive;
 ALTER DATABASE metastore OWNER to hive;
 ```
 
-7. Exit the CLI:
+Exit the CLI:
 ```bash
 \q
 ```
 
-8. Switch back to user team:
+Switch back to user team:
 ```bash
 exit
 ```
 
-9. Copy the content of file _configs/postgres/generated/postgresql.conf_ from your local machine to the _/etc/postgresql/16/main/postgresql.conf_ on NameNode
-10. Copy the content of file _configs/postgres/generated/pg_hba.conf_ from your local machine to the _/etc/postgresql/16/main/pg_hba.conf_ on NameNode
+Copy the content of file _configs/postgres/generated/postgresql.conf_ from your local machine to the _/etc/postgresql/16/main/postgresql.conf_ on NameNode
+Copy the content of file _configs/postgres/generated/pg_hba.conf_ from your local machine to the _/etc/postgresql/16/main/pg_hba.conf_ on NameNode
 
-11. Restart the Posttgresl:
+Restart the Posttgresl:
 ```bash
 sudo systemctl restart postgresql
 ```
 
-12. Return to JumpNode:
+Return to JumpNode:
 ```bash
 exit
 ```
 
-13. Install Postgresql client to make JumpNode interact with Postgresql on NameNode:
+Install Postgresql client to make JumpNode interact with Postgresql on NameNode:
 ```bash
 sudo apt install postgresql-client-16
 ```
 
-14. Switch to hadoop user:
+Switch to hadoop user:
 ```bash
 sudo -i -u hadoop
 ```
 
-15. Unarchive hadoop package on JumpNode since previous guide:
+Unarchive hadoop package on JumpNode since previous guide:
 ```bash
 tar -xvzf hadoop-3.4.0.tar.gz
 ```
 
-16. Connect to NameNode, transfer all modified hadoop configs to JumpNode and return to JumpNode:
+Connect to NameNode, transfer all modified hadoop configs to JumpNode and return to JumpNode:
 ```bash
 # Connect to NameNode
 ssh hadoop@$(name_node.name)
@@ -123,41 +123,41 @@ scp workers $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 exit
 ```
 
-17. Run the following command and wait till hive package is downloaded:
+Run the following command and wait till hive package is downloaded:
 ```bash
 wget https://dlcdn.apache.org/hive/hive-4.0.1/apache-hive-4.0.1-bin.tar.gz
 ```
 
-18. Unarchive hive package:
+Unarchive hive package:
 ```bash
 tar -xvzf apache-hive-4.0.1-bin.tar.gz
 ```
 
-19. Get to the following directory:
+Get to the following directory:
 ```bash
 cd apache-hive-4.0.1-bin/lib/
 ```
 
-20. Install JDBC driver to allow hive to connect to postgresql:
+Install JDBC driver to allow hive to connect to postgresql:
 ```bash
 wget https://jdbc.postgresql.org/download/postgresql-42.7.4.jar
 ```
 
-21. Get to the following directory:
+Get to the following directory:
 ```bash
 cd ../conf/
 ```
 
-22. Copy the content of file _configs/hadoop/generated/hive-site.xml_ from your local machine to the _hive-site.xml_ on JumpNode in the current directory
+Copy the content of file _configs/hadoop/generated/hive-site.xml_ from your local machine to the _hive-site.xml_ on JumpNode in the current directory
 
-23. Copy the content of file _configs/hadoop/generated/jn\_.profile_ from your local machine to the _~/.profile_ on JumpNode
+Copy the content of file _configs/hadoop/generated/jn\_.profile_ from your local machine to the _~/.profile_ on JumpNode
 
-24. Activate ~/.profile:
+Activate ~/.profile:
 ```bash
 source ~/.profile
 ```
 
-25. Create folders for Hive in Hadoop system and give required permissions:
+Create folders for Hive in Hadoop system and give required permissions:
 ```bash
 # Create foder
 hdfs dfs -mkdir -p /user/hive/warehouse
@@ -166,27 +166,27 @@ hdfs dfs -chmod g+w /tmp
 hdfs dfs -chmod g+w /user/hive/warehouse
 ```
 
-26. Get to the following directory:
+Get to the following directory:
 ```bash
 cd ../
 ```
 
-27. Init Hive schema
+Init Hive schema
 ```bash
 bin/schematool -dbType postgres -initSchema
 ```
 
-28. Start the Hive
+Start the Hive
 ```bash
 hive --hiveconf hive.server2.enable.doAs=false --hiveconf hive.security.authorization.enabled=false --service hiveserver2 1>> /tmp/hs2.log 2>> /tmp/hs2.log &
 ```
 
-29. Let's try to connect to beeline (Hive CLI):
+Let's try to connect to beeline (Hive CLI):
 ```bash
 beeline -u jdbc:hive2://$(jump_node.name):5433
 ```
 
-30. Create test database for furter usage in beeline and exit the CLI:
+Create test database for furter usage in beeline and exit the CLI:
 ```bash
 CREATE DATABASE test;
 
@@ -203,14 +203,14 @@ Now as we have Hive set, we can enrich our Hadoop system with data and store it 
 
 Data can be found on Yandex Disk by following link: [data](https://disk.yandex.ru/d/V01PHJaNheU_pg)
 
-31. Create folder in hdfs for input data and give required permissions:
+Create folder in hdfs for input data and give required permissions:
 ```bash
 # Since last step, you are currently on JumpNode under hadoop user
 hdfs dfs -mkdir /input
 hdfs dfs -chmod g+w /input
 ```
 
-32. Put downloaded data to HDFS:
+Put downloaded data to HDFS:
 ```bash
 # Put data to HDFS
 hdfs dfs -put path/to/data/hadoop_data_taxi.csv /input
@@ -221,12 +221,12 @@ hdfs fsck /input/hadoop_data_taxi.csv
 
 Now let's transform this file to relational data.
 
-33. Connect to beeline (Hive CLI):
+Connect to beeline (Hive CLI):
 ```bash
 beeline -u jdbc:hive2://$(jump_node.name):5433
 ```
 
-34. Run the following commands:
+Run the following commands:
 ```bash
 # Use earlier created database
 USE test;
@@ -251,12 +251,12 @@ FIELDS TERMINATED BY '\t'
 LOAD DATA INPATH '/input/hadoop_data_taxi.csv' INTO TABLE test.taxi_data_temp;
 ```
 
-35. Run typical SQL command on newly created table (just for testing purposes):
+Run typical SQL command on newly created table (just for testing purposes):
 ```bash
 SELECT COUNT(*) FROM test.taxi_data_temp;
 ```
 
-36. It's better to store data in partitioned format, so, let's do so:
+It's better to store data in partitioned format, so, let's do so:
 ```bash
 # Create table with partitioning
 CREATE TABLE IF NOT EXISTS test.taxi_data_partitioned (

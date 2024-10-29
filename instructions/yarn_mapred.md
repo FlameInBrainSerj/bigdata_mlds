@@ -28,7 +28,7 @@ ssh team@91.142.74.206
 
 Let's start!
 
-1. Connect to JumpNode:
+Connect to JumpNode:
 ```bash
 # Connect to JumpNode
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
@@ -36,21 +36,21 @@ ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 sudo -i -u hadoop
 ```
 
-2. Connect to NameNode:
+Connect to NameNode:
 ```bash
 ssh hadoop@$(name_node.name)
 ```
 
-3. Get to the following directory:
+Get to the following directory:
 ```bash
 cd hadoop-3.4.0/etc/hadoop
 ```
 
-4. Copy the content of file _configs/hadoop/generated/mapred-site.xml_ from your local machine to the _mapred-site.xml_ on NameNode to the current directory
+Copy the content of file _configs/hadoop/generated/mapred-site.xml_ from your local machine to the _mapred-site.xml_ on NameNode to the current directory
 
-5. Copy the content of file _configs/hadoop/generated/yarn-site.xml_ from your local machine to the _yarn-site.xml_ on NameNode to the current directory
+Copy the content of file _configs/hadoop/generated/yarn-site.xml_ from your local machine to the _yarn-site.xml_ on NameNode to the current directory
 
-6. Transfer all the files to all other nodes:
+Transfer all the files to all other nodes:
 ```bash
 # Paste mapred-site.xml to DataNode0
 scp mapred-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
@@ -63,22 +63,22 @@ scp yarn-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp yarn-site.xml $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 ```
 
-7. Get to the /hadoop-3.4.0 directory:
+Get to the /hadoop-3.4.0 directory:
 ```bash
 cd ../../
 ```
 
-8. Start the YARN by running the following:
+Start the YARN by running the following:
 ```bash
 sbin/start-yarn.sh
 ```
 
-9. Start the HistoryServer by running the following:
+Start the HistoryServer by running the following:
 ```bash
 mapred --daemon start historyserver
 ```
 
-10. Return to JumpNode:
+Return to JumpNode:
 ```bash
 # Return to JumpNode
 exit
@@ -86,13 +86,13 @@ exit
 exit
 ```
 
-11. Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
-12. Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
-13. Copy the content of file _configs/nginx/generated/nm_nn_ from your local machine to the _/etc/nginx/sites-available/nm_nn_ on JumpNode
-14. Copy the content of file _configs/nginx/generated/nm_00_ from your local machine to the _/etc/nginx/sites-available/nm_00_ on JumpNode
-15. Copy the content of file _configs/nginx/generated/nm_01_ from your local machine to the _/etc/nginx/sites-available/nm_01_ on JumpNode
+Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
+Copy the content of file _configs/nginx/generated/ya_ from your local machine to the _/etc/nginx/sites-available/ya_ on JumpNode
+Copy the content of file _configs/nginx/generated/nm_nn_ from your local machine to the _/etc/nginx/sites-available/nm_nn_ on JumpNode
+Copy the content of file _configs/nginx/generated/nm_00_ from your local machine to the _/etc/nginx/sites-available/nm_00_ on JumpNode
+Copy the content of file _configs/nginx/generated/nm_01_ from your local machine to the _/etc/nginx/sites-available/nm_01_ on JumpNode
 
-16. Create the links and restart the nginx
+Create the links and restart the nginx
 ```bash
 # Create the links
 sudo ln -s /etc/nginx/sites-available/ya /etc/nginx/sites-enabled/ya
@@ -114,7 +114,7 @@ Now you can access:
 - NodeManager for DataNode on DataNode1 service interface by: https://\$(external):8044/
 - HistoryServer service interface by: https://\$(external):19888/
 
-17. To stop the YARN and HistoryServer, do the following:
+To stop the YARN and HistoryServer, do the following:
 ```bash
 # You are currently on the JumpNode since last step
 
