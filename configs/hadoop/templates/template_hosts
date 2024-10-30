@@ -1,0 +1,4 @@
+{{ jump_node.ip }}      {{ jump_node.name }}
+{{ name_node.ip }}      {{ name_node.name }}
+{{ data_node_00.ip }}   {{ data_node_00.name }}
+{{ data_node_01.ip }}   {{ data_node_01.name }}

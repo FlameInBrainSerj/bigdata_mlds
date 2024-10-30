@@ -6,11 +6,15 @@ from jinja2 import Template
 root_path = Path(__file__).parent.parent
 config_path = root_path / "config.yaml"
 
-hadoop_templates_path = root_path / 'configs' / "hadoop" / "templates"
-hadoop_generated_path = root_path / 'configs' / "hadoop" / "generated"
+hadoop_templates_path = root_path / "configs" / "hadoop" / "templates"
+hadoop_generated_path = root_path / "configs" / "hadoop" / "generated"
 
-nginx_templates_path = root_path / 'configs' / "nginx" / "templates"
-nginx_generated_path = root_path / 'configs' / "nginx" / "generated"
+nginx_templates_path = root_path / "configs" / "nginx" / "templates"
+nginx_generated_path = root_path / "configs" / "nginx" / "generated"
+
+postgres_templates_path = root_path / "configs" / "postgres" / "templates"
+postgres_generated_path = root_path / "configs" / "postgres" / "generated"
+
 
 with open(config_path) as f:
     config = yaml.safe_load(f)
@@ -30,19 +34,35 @@ def parse_xml(templates_path, generated_path, name):
 
 
 hadoop_names = [
+    "hosts",
+    ".profile",
+    "jn_.profile",
+    "sudoers",
+    "hadoop-env.sh",
     "core-site.xml",
     "hdfs-site.xml",
     "mapred-site.xml",
     "yarn-site.xml",
     "workers",
-    "hadoop-env.sh",
-    ".profile",
+    "hive-site.xml",
 ]
 
 nginx_names = [
     "nn",
+    "snn",
+    "dn_nn",
+    "dn_00",
+    "dn_01",
     "ya",
+    "nm_nn",
+    "nm_00",
+    "nm_01",
     "dh",
+]
+
+postgres_names = [
+    "postgresql.conf",
+    "pg_hba.conf",
 ]
 
 if __name__ == "__main__":
@@ -57,5 +77,12 @@ if __name__ == "__main__":
         parse_xml(
             templates_path=nginx_templates_path,
             generated_path=nginx_generated_path,
+            name=name,
+        )
+
+    for name in postgres_names:
+        parse_xml(
+            templates_path=postgres_templates_path,
+            generated_path=postgres_generated_path,
             name=name,
         )

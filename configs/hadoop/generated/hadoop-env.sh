@@ -203,6 +203,7 @@ export HADOOP_OS_TYPE=${HADOOP_OS_TYPE:-$(uname -s)}
 
 # Where pid files are stored.  /tmp by default.
 # export HADOOP_PID_DIR=/tmp
+export HADOOP_PID_DIR=$HADOOP_HOME/pids/
 
 # Default log4j setting for interactive commands
 # Java property: hadoop.root.logger
