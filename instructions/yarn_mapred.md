@@ -147,3 +147,74 @@ sbin/stop-yarn.sh
 ```
 
 For instructions on how to stop the Hadoop instance please see the first instruction.
+
+Also must be noted one important problem that can arise. Yarn may require access to some files in _/tmp_ directory, so, let's give permissions to this directory.
+
+Connect to JumpNode:
+```bash
+ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
+```
+
+Give permissions:
+```bash
+# Download acl package
+sudo apt install acl
+# The following command automatically gives predefined permissions to all newly created files and directories in /tmp
+sudo setfacl -Rdm u::rwx,g::rwx,o::rwx /tmp
+# Give permission to all existing files and directories in /tmp
+sudo chmod 777 /tmp /tmp/*
+```
+
+Connect to NameNode:
+```bash
+ssh $(REMOTE_USER_NAME)@$(name_node.name)
+```
+
+Give permissions and return to JumpNode:
+```bash
+# Download acl package
+sudo apt install acl
+# The following command automatically gives predefined permissions to all newly created files and directories in /tmp
+sudo setfacl -Rdm u::rwx,g::rwx,o::rwx /tmp
+# Give permission to all existing files and directories in /tmp
+sudo chmod 777 /tmp /tmp/*
+
+# Return to JumpNode
+exit
+```
+
+Connect to DataNode0:
+```bash
+ssh $(REMOTE_USER_NAME)@$(data_node_00.name)
+```
+
+Give permissions and return to JumpNode:
+```bash
+# Download acl package
+sudo apt install acl
+# The following command automatically gives predefined permissions to all newly created files and directories in /tmp
+sudo setfacl -Rdm u::rwx,g::rwx,o::rwx /tmp
+# Give permission to all existing files and directories in /tmp
+sudo chmod 777 /tmp /tmp/*
+
+# Return to JumpNode
+exit
+```
+
+Connect to DataNode1:
+```bash
+ssh $(REMOTE_USER_NAME)@$(data_node_01.name)
+```
+
+Give permissions and return to JumpNode:
+```bash
+# Download acl package
+sudo apt install acl
+# The following command automatically gives predefined permissions to all newly created files and directories in /tmp
+sudo setfacl -Rdm u::rwx,g::rwx,o::rwx /tmp
+# Give permission to all existing files and directories in /tmp
+sudo chmod 777 /tmp /tmp/*
+
+# Return to JumpNode
+exit
+```

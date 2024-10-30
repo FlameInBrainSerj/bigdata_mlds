@@ -33,14 +33,10 @@ ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
 
-Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on JumpNode
-
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
-# Add sudo rights for hadoop user
-sudo usermod -aG sudo hadoop
 # Switch to hadoop user
 sudo -i -u hadoop
 ```
@@ -65,14 +61,10 @@ ssh $(REMOTE_USER_NAME)@$(name_node.name)
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
 
-Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on NameNode
-
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
-# Add sudo rights for hadoop user
-sudo usermod -aG sudo hadoop
 # Switch to hadoop user
 sudo -i -u hadoop
 ```
@@ -100,14 +92,10 @@ ssh $(REMOTE_USER_NAME)@$(data_node_00.name)
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
 
-Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode0
-
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
-# Add sudo rights for hadoop user
-sudo usermod -aG sudo hadoop
 # Switch to hadoop user
 sudo -i -u hadoop
 ```
@@ -135,14 +123,10 @@ ssh $(REMOTE_USER_NAME)@$(data_node_01.name)
 
 Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
 
-Replace the content of file _configs/hadoop/generated/sudoers_ from your local machine to the _/etc/sudoers_ on DataNode1
-
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
 # Use $(HADOOP_USER_PASS) for hadoop user
 sudo adduser hadoop
-# Add sudo rights for hadoop user
-sudo usermod -aG sudo hadoop
 # Switch to hadoop user
 sudo -i -u hadoop
 ```

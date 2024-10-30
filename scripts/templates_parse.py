@@ -37,7 +37,6 @@ hadoop_names = [
     "hosts",
     ".profile",
     "jn_.profile",
-    "sudoers",
     "hadoop-env.sh",
     "core-site.xml",
     "hdfs-site.xml",
