@@ -21,4 +21,8 @@
         <name>fs.defaultFS</name>
         <value>hdfs://team-10-nn:9000</value>
     </property>
+    <property>
+        <name>fs.checkpoint.dir</name>
+        <value>file:///home/hadoop/hadoop-3.4.0/dfs/namesecondary/checkpoints</value>
+    </property>
 </configuration>
