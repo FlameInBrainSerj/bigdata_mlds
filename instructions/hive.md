@@ -119,6 +119,8 @@ scp hadoop-env.sh $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp core-site.xml $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp hdfs-site.xml $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp workers $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+scp mapred-site.xml $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
+scp yarn-site.xml $(jump_node.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 
 # Return to JumpNode
 exit

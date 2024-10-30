@@ -1,4 +1,5 @@
 <configuration>
+
   <property>
     <name>hive.server2.authentication</name>
     <value>NONE</value>
@@ -28,4 +29,10 @@
     <name>javax.jdo.option.ConnectionPassword</name>
     <value>hiveMegaPass</value>
   </property>
+
+  <property>
+    <name>hive.execution.engine</name>
+    <value>mr</value>
+  </property>
+
 </configuration>
