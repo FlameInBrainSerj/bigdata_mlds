@@ -42,6 +42,6 @@ python scripts/templates_parse.py
 After the script run, one can start following instructions to deploy Hadoop cluster.
 
 All instructions are placed in directory /instructions:
-- hdfs_cluster.md - guide to deploy Hadoop cluster on 3 nodes + jump node for interaction with it (a.k.a. HW1)
-- yarn_mapred.md  - guide to deploy YARN with Mapred components of Hadoop (a.k.a. HW2)
-- hive.md - guide to deploy Hive and upload data to Hive in partitioned format (a.k.a. HW3)
+- [hdfs_cluster.md](instructions/hdfs_cluster.md) - guide to deploy Hadoop cluster on 3 nodes + jump node for interaction with it (a.k.a. HW1)
+- [yarn_mapred.md](instructions/yarn_mapred.md)  - guide to deploy YARN with Mapred components of Hadoop (a.k.a. HW2)
+- [hive.md](instructions/hive.md) - guide to deploy Hive and upload data to Hive in partitioned format (a.k.a. HW3)
