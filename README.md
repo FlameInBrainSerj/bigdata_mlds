@@ -1,13 +1,27 @@
 # Big Data (team 10)
-In order to deploy Hadoop cluster following these guides, one needs to have 4 machines:
+  - [Hardware Requirements](#hardware-requirements)
+  - [Generating Configs](#generating-configs)
+  - [Deploying Hadoop Cluster](#deploying-hadoop-cluster)
+
+## Hardware Requirements
+To deploy a Hadoop cluster using these guides, you will need 4 machines:
 - Machine for JumpNode
 - Machine for NameNode, SecondaryNameNode and DataNode
 - Machine for DataNode0
 - Machine for DataNode1
 
-All these machines must be connected to one local/private net.
+All the machines must be connected to one local/private net.
 
-For your convenience, there is a config.yaml file, where all required information for configs can be placed:
+## Generating Configs
+**You can skip this step if the cluster deployment is performed on team10 resources, 
+as all the necessary configuration files are already included in this repository.**
+
+Before deploying Hadoop cluster, you need to generate several config files with node names,  
+IPs and some other parameters using templates from the repository. To do this, 
+place all required parameters in the `config.yaml` file (set external and local IPs 
+of machines, other variables can stay unchanged):
+
+``` yaml
 - external: external IP of the JumpNode
 - jump_node:
     - name: name of the JumpNode in the local net (can stay unchanged)
@@ -22,10 +36,9 @@ For your convenience, there is a config.yaml file, where all required informatio
     - name: name of the DataNode1 in the local net (can stay unchanged)
     - ip: IP of the DataNode1 in the local net
 - java_home: full path to the Java on the node
+``` 
 
-One must set external and local IPs of machines, other variables can stay unchanged.
-
-After all variables were set in config.yaml file, one should run the following command in command line:
+After all parameters are set run the following command in command line:
 ```bash
 # If Python is not installed, run the following commands
 sudo apt update
@@ -39,6 +52,7 @@ pip install -r requirements.txt
 python scripts/templates_parse.py
 ```
 
+## Deploying Hadoop Cluster
 After the script run, one can start following instructions to deploy Hadoop cluster.
 
 All instructions are placed in directory /instructions:
