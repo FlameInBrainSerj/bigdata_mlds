@@ -16,7 +16,7 @@ All the machines must be connected to one local/private net.
 **You can skip this step if the cluster deployment is performed on team10 resources, 
 as all the necessary configuration files are already included in this repository.**
 
-Before deploying Hadoop cluster, you need to generate several config files with node names,  
+Before deploying Hadoop cluster, you need to generate several config files with node names, 
 IPs and some other parameters using templates from the repository. To do this, 
 place all required parameters in the `config.yaml` file (set external and local IPs 
 of machines, other variables can stay unchanged):
