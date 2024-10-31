@@ -130,6 +130,10 @@ Now you can access:
 - NodeManager for DataNode on DataNode1 service interface by: http://\$(external):8044/
 - HistoryServer service interface by: http://\$(external):19888/
 
+Remark: to authenticate, one should pass a username and password:
+- username: hadoop
+- password: HADOOP_USER_PASS
+
 To stop the YARN and HistoryServer, do the following:
 ```bash
 # You are currently on the JumpNode since last step

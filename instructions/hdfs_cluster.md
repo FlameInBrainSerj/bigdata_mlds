@@ -310,6 +310,14 @@ exit
 exit
 ```
 
+To add authentication for hadoop sevices, do the following:
+```bash
+# Install auxiliary package
+sudo apt install apache2-utils
+# Create user hadoop with password $(HADOOP_USER_PASS)
+sudo htpasswd -c /etc/nginx/.htpasswd hadoop
+```
+
 Create the file _/etc/nginx/sites-available/nn_ on JumpNode and copy the content of file _configs/nginx/generated/nn_ from your local machine to it
 
 Create the file _/etc/nginx/sites-available/snn_ on JumpNode and copy the content of file _configs/nginx/generated/snn_ from your local machine to it
@@ -345,6 +353,10 @@ Now you can access:
 - DataNode (on NameNode) interface by: http://\$(external):9864/
 - DataNode0 interface by: http://\$(external):9865/
 - DataNode1 interface by: http://\$(external):9866/
+
+**Remark:** to authenticate, one should pass a username and password:
+- username: hadoop
+- password: HADOOP_USER_PASS
 
 To stop the cluster, do the following:
 ```bash
