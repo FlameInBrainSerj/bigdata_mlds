@@ -1,7 +1,13 @@
 # Deploying Hadoop Cluster on Three Nodes with Separate Jump Node
+- [Parameters and Parametrized Commands Notation](#Parameters-and-Parametrized-Commands-Notation)
+- [Additional Remarks](#Additional-Remarks)
+- [Hadoop Cluster Setup](#Hadoop-Cluster-Setup)
+- [Publish Hadoop Services with Nginx](#Publish-Hadoop-Services-with-Nginx)
+- [Review the Results](#Review-the-Results)
+- [Stop the Cluster](#Stop-the-Cluster)
 
 ## Parameters and Parametrized Commands Notation 
-Some commands in this manual include parameters like IP addresses, usernames, etc. 
+Some commands in this manual include parameters like IPs, usernames, etc. 
 When you see a command like this:
 ```
 ssh $(REMOTE_USER_NAME)@$(external)
@@ -39,7 +45,8 @@ Connect to JumpNode:
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
 ```
 
-Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on JumpNode
+Replace the content of `/etc/hosts` on JumpNode with the content of `configs/hadoop/generated/hosts` file from your local machine
+
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -67,7 +74,7 @@ Connect to NameNode:
 ssh $(REMOTE_USER_NAME)@$(name_node.name)
 ```
 
-Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on NameNode
+Replace the content of `/etc/hosts` on NameNode with the content of `configs/hadoop/generated/hosts` file from your local machine 
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -98,7 +105,7 @@ Connect to DataNode0:
 ssh $(REMOTE_USER_NAME)@$(data_node_00.name)
 ```
 
-Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode0
+Replace the content of `/etc/hosts` on DataNode0 with the content of `configs/hadoop/generated/hosts` file from your local machine
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -128,8 +135,7 @@ Connect to DataNode1:
 ```bash
 ssh $(REMOTE_USER_NAME)@$(data_node_01.name)
 ```
-
-Replace the content of file _configs/hadoop/generated/hosts_ from your local machine to the _/etc/hosts_ on DataNode1
+Replace the content of `/etc/hosts` on DataNode1 with the content of `configs/hadoop/generated/hosts` file from your local machine
 
 Create hadoop user with password \$(HADOOP_USER_PASS) and switch to it:
 ```bash
@@ -168,7 +174,7 @@ $(SSH_DATANODE1)
 # All these keys must be pasted into the end of the file
 ```
 
-The with ssh keys and Hadoop package must be copied to the all other nodes:
+The file with ssh keys and Hadoop package must be copied to the all other nodes:
 ```bash
 # Paste to NameNode
 scp .ssh/authorized_keys $(name_node.name):/home/hadoop/.ssh/
@@ -221,9 +227,9 @@ Connect to NameNode and switch to hadoop user:
 ssh hadoop@$(name_node.name)
 ```
 
-Replace the content of file _configs/hadoop/generated/.profile_ from your local machine to the _~/.profile_ on NameNode
+Replace the content of `~/.profile` on NameNode with the content of `configs/hadoop/generated/.profile` from your local machine
 
-Activate ~/.profile:
+Activate `~/.profile`:
 ```bash
 source ~/.profile
 ```
@@ -236,7 +242,7 @@ scp ~/.profile $(data_node_00.name):/home/hadoop
 scp ~/.profile $(data_node_01.name):/home/hadoop
 ```
 
-Connect to DataNode0, activate ~/.profile and return to NameNode:
+Connect to DataNode0, activate `~/.profile` and return to NameNode:
 ```bash
 # Connect to DataNode0
 ssh hadoop@$(data_node_00.name)
@@ -246,7 +252,7 @@ source ~/.profile
 exit
 ```
 
-Connect to DataNode1, activate ~/.profile and return to NameNode:
+Connect to DataNode1, activate `~/.profile` and return to NameNode:
 ```bash
 # Connect to DataNode1
 ssh hadoop@$(data_node_01.name)
@@ -261,7 +267,8 @@ Get to the following directory:
 cd hadoop-3.4.0/etc/hadoop
 ```
 
-Replace the content of file _configs/hadoop/generated/hadoop-env.sh_ from your local machine to the _hadoop-env.sh_ on NameNode to the current directory
+Replace the content of `hadoop-env.sh` file located in current directory on NameNode with the content 
+of `configs/hadoop/generated/hadoop-env.sh` file from your local machine
 
 Transfer the file to all other nodes:
 ```bash
@@ -271,11 +278,14 @@ scp hadoop-env.sh $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp hadoop-env.sh $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 ```
 
-Replace the content of file _configs/hadoop/generated/core-site.xml_ from your local machine to the _core-site.xml_ on NameNode to the current directory
+Replace the content of `core-site.xml` file located in current directory on NameNode with the content 
+of `configs/hadoop/generated/core-site.xml` file from your local machine
 
-Replace the content of file _configs/hadoop/generated/hdfs-site.xml_ from your local machine to the _hdfs-site.xml_ on NameNode to the current directory
+Replace the content of `hdfs-site.xml` file located in current directory on NameNode with the content 
+of `configs/hadoop/generated/hdfs-site.xml` file from your local machine
 
-Replace the content of file _configs/hadoop/generated/workers_ from your local machine to the _workers_ on NameNode to the current directory
+Replace the content of `workers` file located in current directory on NameNode with the content 
+of `configs/hadoop/generated/workers` file from your local machine
 
 Transfer all the files to all other nodes:
 ```bash
@@ -295,7 +305,7 @@ scp workers $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp workers $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 ```
 
-Get to the /hadoop-3.4.0 directory:
+Get to the `/hadoop-3.4.0` directory:
 ```bash
 cd ../../
 ```
@@ -305,7 +315,7 @@ Format the namenode:
 bin/hdfs namenode -format
 ```
 
-Start the Hadoop by running the following:
+Start the Hadoop by running the following script:
 ```bash
 sbin/start-dfs.sh
 ```
@@ -317,8 +327,9 @@ exit
 # Exit to user $(REMOTE_USER_NAME) on JumpNode
 exit
 ```
+
 ## Publish Hadoop Services with Nginx
-To add authentication for hadoop sevices, do the following:
+To add authentication for hadoop services, do the following:
 ```bash
 # Install auxiliary package
 sudo apt install apache2-utils
@@ -326,17 +337,17 @@ sudo apt install apache2-utils
 sudo htpasswd -c /etc/nginx/.htpasswd hadoop
 ```
 
-Create the file _/etc/nginx/sites-available/nn_ on JumpNode and copy the content of file _configs/nginx/generated/nn_ from your local machine to it
+Create the file `/etc/nginx/sites-available/nn` on JumpNode and copy the content of file `configs/nginx/generated/nn` from your local machine to it
 
-Create the file _/etc/nginx/sites-available/snn_ on JumpNode and copy the content of file _configs/nginx/generated/snn_ from your local machine to it
+Create the file `/etc/nginx/sites-available/snn` on JumpNode and copy the content of file `configs/nginx/generated/snn` from your local machine to it
 
-Create the file _/etc/nginx/sites-available/dn_nn_ on JumpNode and copy the content of file _configs/nginx/generated/dn_nn_ from your local machine to it
+Create the file `/etc/nginx/sites-available/dn_nn` on JumpNode and copy the content of file `configs/nginx/generated/dn_nn` from your local machine to it
 
-Create the file _/etc/nginx/sites-available/dn_00_ on JumpNode and copy the content of file _configs/nginx/generated/dn_00_ from your local machine to it
+Create the file `/etc/nginx/sites-available/dn_00` on JumpNode and copy the content of file `configs/nginx/generated/dn_00` from your local machine to it
 
-Create the file _/etc/nginx/sites-available/dn_01_ on JumpNode and copy the content of file _configs/nginx/generated/dn_01_ from your local machine to it
+Create the file `/etc/nginx/sites-available/dn_01` on JumpNode and copy the content of file `configs/nginx/generated/dn_01` from your local machine to it
 
-Create the link and restart the nginx
+Create the links to enable the sites and restart the nginx
 ```bash
 # Create the link for nn
 sudo ln -s /etc/nginx/sites-available/nn /etc/nginx/sites-enabled/nn
@@ -355,6 +366,8 @@ sudo systemctl reload nginx
 
 The setup is finished!
 
+## Review the Results
+
 Now you can access:
 - Hadoop service interface by: http://\$(external):9870/
 - SecondaryNameNode interface by: http://\$(external):9868/
@@ -362,10 +375,12 @@ Now you can access:
 - DataNode0 interface by: http://\$(external):9865/
 - DataNode1 interface by: http://\$(external):9866/
 
-**Remark:** to authenticate, one should pass a username and password:
+**Remark:** to authenticate, you should pass a username and password:
 - username: hadoop
 - password: HADOOP_USER_PASS
 
+
+## Stop the Cluster
 To stop the cluster, do the following:
 ```bash
 # You are currently on the JumpNode since last step
