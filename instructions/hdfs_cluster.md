@@ -1,19 +1,20 @@
-# Deploying Hadoop Cluster on 3 Nodes with Separate Jump Node
+# Deploying Hadoop Cluster on Three Nodes with Separate Jump Node
 
-## Parameters and Notation in Parametrized Commands
+## Parameters and Parametrized Commands Notation 
 Some commands in this manual include parameters like IP addresses, usernames, etc. 
 When you see a command like this:
 ```
 ssh $(REMOTE_USER_NAME)@$(external)
 ```
 you should replace `$(REMOTE_USER_NAME)` and `$(external)` with the actual values 
-(e.g. `team` and `91.142.74.206`). As a result, the command will look like this:
+(e.g. `team` and `91.142.74.206`). So the resulting command will be:
+
 ```bash
 ssh team@91.142.74.206
 ```
 
-Throughout this manual, we will use some variables, defined in `config.yaml` (i.e. external, jump_node.name, etc.), 
-along with the following parameters:
+Throughout this manual, we use some variables, defined in `config.yaml` (i.e. external, 
+jump_node.name, etc.). We also use the following parameters:
 ```yaml
 - REMOTE_USER_NAME:
     - Description: name of the user on all nodes (must be given by instructor)
@@ -25,13 +26,14 @@ along with the following parameters:
 ```
 
 ## Additional Remarks
-- One's SSH public key must be previously put into the JumpNode by the instructor
-- If 'sudo' is used, then value of REMOTE_USER_PASS must be passed, if required
-- If after some commands execution one will be asked to press 'Enter' or pass "yes", please, do so
+While proceeding with this manual, please note that:
+- your SSH public key must be previously put into the JumpNode by the instructor
+- wherever `sudo` is used the REMOTE_USER_PASS value must be passed, if required
+- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution, please, do so
 
+**Let's start!**
 
-Let's start!
-
+## Hadoop Cluster Setup
 Connect to JumpNode:
 ```bash
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
@@ -315,7 +317,7 @@ exit
 # Exit to user $(REMOTE_USER_NAME) on JumpNode
 exit
 ```
-
+## Publish Hadoop Services with Nginx
 To add authentication for hadoop sevices, do the following:
 ```bash
 # Install auxiliary package

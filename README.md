@@ -1,9 +1,14 @@
-# Big Data (team 10)
+# Deploying Hadoop Cluster (Big Data, HW1-3, team 10)
+  - [Clone the Repository](#clone-repository)
   - [Hardware Requirements](#hardware-requirements)
   - [Generating Configs](#generating-configs)
   - [Deploying Hadoop Cluster](#deploying-hadoop-cluster)
 
-## Hardware Requirements
+## Clone Repository
+First of all, clone this repository to your local machine using `git clone` as some files in this 
+repository are required for the deployment of Hadoop cluster.
+
+## Meet Hardware Requirements
 To deploy a Hadoop cluster using these guides, you will need 4 machines:
 - Machine for JumpNode
 - Machine for NameNode, SecondaryNameNode and DataNode
@@ -12,7 +17,7 @@ To deploy a Hadoop cluster using these guides, you will need 4 machines:
 
 All the machines must be connected to one local/private net.
 
-## Generating Configs
+## Generate Configs
 **You can skip this step if the cluster deployment is performed on team10 resources, 
 as all the necessary configuration files are already included in this repository.**
 
@@ -52,10 +57,10 @@ pip install -r requirements.txt
 python scripts/templates_parse.py
 ```
 
-## Deploying Hadoop Cluster
-After the script run, one can start following instructions to deploy Hadoop cluster.
+## Deploy Hadoop Cluster
+After the script run, one can use following instructions to deploy Hadoop cluster.
 
 All instructions are placed in directory /instructions:
 - [hdfs_cluster.md](instructions/hdfs_cluster.md) - guide to deploy Hadoop cluster on 3 nodes + jump node for interaction with it (a.k.a. HW1)
-- [yarn_mapred.md](instructions/yarn_mapred.md)  - guide to deploy YARN with Mapred components of Hadoop (a.k.a. HW2)
+- [yarn_mapred.md](instructions/yarn_mapred.md)  - guide to deploy YARN with MapRed components of Hadoop (a.k.a. HW2)
 - [hive.md](instructions/hive.md) - guide to deploy Hive and upload data to Hive in partitioned format (a.k.a. HW3)
