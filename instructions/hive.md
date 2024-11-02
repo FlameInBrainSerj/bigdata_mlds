@@ -160,10 +160,13 @@ Activate ~/.profile:
 source ~/.profile
 ```
 
-Create folders for Hive in Hadoop system and give required permissions:
+Create folders for Hive in Hadoop file system and give required permissions (_please note that all Hadoop services 
+must be started before you proceed; you can look at how to start them in the [previous guide about YARN](yarn_mapred.md)_):
+
 ```bash
-# Create foder
+# Create folders
 hdfs dfs -mkdir -p /user/hive/warehouse
+hdfs dfs -mkdir -p /tmp
 # Give required permissions
 hdfs dfs -chmod g+w /tmp
 hdfs dfs -chmod g+w /user/hive/warehouse
