@@ -99,9 +99,11 @@ Switch back to user REMOTE_USER_NAME:
 exit
 ```
 
-Replace the content of file _configs/postgres/generated/postgresql.conf_ from your local machine to the _/etc/postgresql/16/main/postgresql.conf_ on NameNode
+Replace the content of `/etc/postgresql/16/main/postgresql.conf` on NameNode with the content 
+of `configs/postgres/generated/postgresql.conf` file from your local machine
 
-Replace the content of file _configs/postgres/generated/pg_hba.conf_ from your local machine to the _/etc/postgresql/16/main/pg_hba.conf_ on NameNode
+Replace the content of `/etc/postgresql/16/main/pg_hba.conf` on NameNode with the content 
+of `configs/postgres/generated/pg_hba.conf` file from your local machine
 
 Restart the Posttgresl:
 ```bash
@@ -174,11 +176,13 @@ Get to the following directory:
 cd ../conf/
 ```
 
-Create _hive-site.xml_ on JumpNode in the current directory and copy the content of file _configs/hadoop/generated/hive-site.xml_ from your local machine to it
+Create `hive-site.xml` on JumpNode in the current directory and copy the content of file 
+`configs/hadoop/generated/hive-site.xml` from your local machine to it
 
-Replace the content of file _configs/hadoop/generated/jn\_.profile_ from your local machine to the _~/.profile_ on JumpNode
+Replace the content of `~/.profile` on JumpNode with the content 
+of `configs/hadoop/generated/jn_.profile` file from your local machine
 
-Activate ~/.profile:
+Activate `~/.profile`:
 ```bash
 source ~/.profile
 ```
@@ -215,7 +219,7 @@ Let's try to connect to beeline (Hive CLI):
 beeline -u jdbc:hive2://$(jump_node.name):5433
 ```
 
-Create test database for furter usage in beeline and exit the CLI:
+Create test database for further usage in beeline and exit the CLI:
 ```bash
 CREATE DATABASE test;
 
