@@ -1,8 +1,31 @@
-# Hive and storage of data in the Hive database
+# Configuring Hive and Loading Data to a Hive Database
+  - [Parameters and Parametrized Commands Notation](#parameters-and-parametrized-commands-notation)
+  - [Additional Remarks](#additional-remarks)
+  - [Install PostgreSQL and Create Metastore Database](#install-postgresql-and-create-metastore-database)
+  - [Install and Configure Hive](#install-and-configure-hive)
+  - [Load Data to Hive Database](#load-data-to-hive-database)
+  - [Partitioning Data](#partitioning-data)
 
-**Important remark**: Before proceeding to this guide, complete all steps from instruction hdfs_cluster.md and yarn_mapred.md with deployment of Hadoop cluster!
+**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the 
+[hdfs_cluster.md](hdfs_cluster.md) and [yarn_mapred.md](yarn_mapred.md) instructions for 
+deploying components of the Hadoop cluster. 
 
-Let's define some variables which will be used during this instruction:
+## Parameters and Parametrized Commands Notation
+Some commands in this manual include parameters like IPs, usernames, etc. 
+When you see a command like this:
+```
+ssh $(REMOTE_USER_NAME)@$(external)
+```
+you should replace `$(REMOTE_USER_NAME)` and `$(external)` with the actual values 
+(e.g. `team` and `91.142.74.206`). So the resulting command will be:
+
+```bash
+ssh team@91.142.74.206
+```
+
+Throughout this manual, we use some variables, defined in `config.yaml` (i.e. external, 
+jump_node.name, etc.). We also use the following parameters:
+```yaml
 - REMOTE_USER_NAME:
     - Description: name of the user on all nodes (must be given by instructor)
     - Default: 'team'
@@ -10,24 +33,23 @@ Let's define some variables which will be used during this instruction:
     - Description: password of user above (must be given by instructor)
 - HADOOP_USER_PASS
     - Description: password for the hadoop user for all nodes (simply generate hard password for hadoop user yourself)
-- All variables from config.yaml (i.e. external, jump_node.name, etc.)
-
-Remarks:
-- One's SSH public key must be previously put into the JumpNode by the instructor
-- If 'sudo' is used, then value of REMOTE_USER_PASS must be passed, if required
-- If after some commands execution one will be asked to press 'Enter' or pass "yes", please, do so
-- When notation \$(variable_name) is used, it means that you should pass the value of this variable, i.e:
-```bash
-REMOTE_USER_NAME    = team
-external            = 91.142.74.206
-
-ssh $(REMOTE_USER_NAME)@$(external)
-# The commmand above must be replaced with values of variables
-ssh team@91.142.74.206
 ```
 
-Let's start!
+## Additional Remarks
+While proceeding with this manual, please note that:
+- your SSH public key must be previously put into the JumpNode by the instructor;
+- wherever `sudo` is used the REMOTE_USER_PASS value must be passed, if required;
+- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution, 
+please, do so;
+- some steps of the manual might require you to copy the content of previously generated configuration files 
+from your local machine (_you can learn more on generating config files in [readme](../README.md#generate-configs)_). 
+For brevity, we specify paths on the local machine relatively to the directory where 
+you cloned this repository. So, the path `configs/hadoop/generated/` refers to the directory 
+`<repo_root>/configs/hadoop/generated/`.
 
+**Let's start!**
+
+## Install PostgreSQL and Create Metastore Database
 Connect to JumpNode:
 ```bash
 ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
@@ -96,6 +118,7 @@ Install Postgresql client to make JumpNode interact with Postgresql on NameNode:
 sudo apt install postgresql-client-16
 ```
 
+## Install and Configure Hive
 Switch to hadoop user:
 ```bash
 sudo -i -u hadoop
@@ -205,6 +228,7 @@ The setup is finished!
 Now you can access:
 - Hive service interface by: http://\$(external):10002/
 
+## Load Data to Hive Database
 Now as we have Hive set, we can enrich our Hadoop system with data and store it in SQL-like form! (finally :))
 
 Data can be found on Yandex Disk by following link: [data](https://disk.yandex.ru/d/V01PHJaNheU_pg)
@@ -261,7 +285,7 @@ Run typical SQL command on newly created table (just for testing purposes):
 ```bash
 SELECT COUNT(*) FROM test.taxi_data_temp;
 ```
-
+## Partitioning Data
 It's better to store data in partitioned format, so, let's do so:
 ```bash
 # Create table with partitioning
