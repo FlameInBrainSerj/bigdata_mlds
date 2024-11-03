@@ -1,8 +1,8 @@
 # Deploying Hadoop Cluster (Big Data, HW1-3, team 10)
   - [Clone the Repository](#clone-repository)
-  - [Hardware Requirements](#hardware-requirements)
-  - [Generating Configs](#generating-configs)
-  - [Deploying Hadoop Cluster](#deploying-hadoop-cluster)
+  - [Meet Hardware Requirements](#meet-hardware-requirements)
+  - [Generate Configs](#generate-configs)
+  - [Deploy Hadoop Cluster](#deploy-hadoop-cluster)
 
 ## Clone Repository
 First of all, clone this repository to your local machine using `git clone` as some files in this 
