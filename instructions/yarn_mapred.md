@@ -38,9 +38,15 @@ jump_node.name, etc.). We also use the following parameters:
 
 ## Additional Remarks
 While proceeding with this manual, please note that:
-- your SSH public key must be previously put into the JumpNode by the instructor
-- wherever `sudo` is used the REMOTE_USER_PASS value must be passed, if required
-- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution, please, do so
+- your SSH public key must be previously put into the JumpNode by the instructor;
+- wherever `sudo` is used the REMOTE_USER_PASS value must be passed, if required;
+- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution, 
+please, do so;
+- some steps of the manual might require you to copy the content of previously generated configuration files 
+from your local machine (_you can learn more on generating config files in [readme](../README.md#generate-configs)_). 
+For brevity, we specify paths on the local machine relatively to the directory where 
+you cloned this repository. So, the path `configs/hadoop/generated/` refers to the directory 
+`<repo_root>/configs/hadoop/generated/`.
 
 **Let's start!**
 
