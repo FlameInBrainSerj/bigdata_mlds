@@ -6,7 +6,7 @@
 - [Review the Results](#Review-the-Results)
 - [Stop the Cluster](#Stop-the-Cluster)
 
-## Parameters and Parametrized Commands Notation 
+## Parameters and Parametrized Commands Notation
 Some commands in this manual include parameters like IPs, usernames, etc. 
 When you see a command like this:
 ```

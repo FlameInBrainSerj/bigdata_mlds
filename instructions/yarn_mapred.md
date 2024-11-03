@@ -1,8 +1,32 @@
-# YARN and Mapreduce components of Hadoop
+# Configuring YARN and MapReduce Components of Hadoop Cluster
 
-**Important remark**: Before proceeding to this guide, complete all steps from instruction hdfs_cluster.md with deployment of Hadoop cluster!
+- [Parameters and Parametrized Commands Notation](#parameters-and-parametrized-commands-notation)
+- [Additional Remarks](#additional-remarks)
+- [Configuring YARN and MapReduce Components](#configuring-yarn-and-mapreduce-components)
+- [Publishing YARN and MapReduce Services with Nginx](#publishing-yarn-and-mapreduce-services-with-nginx)
+- [Review the Results](#review-the-results)
+- [Stopping YARN and MapReduce Components](#stopping-yarn-and-mapreduce-components)
+- [Configuring access to `/tmp` directory](#configuring-access-to-tmp-directory)
 
-Let's define some variables which will be used during this instruction:
+**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the 
+[hdfs_cluster.md](hdfs_cluster.md) instructions for deploying the Hadoop cluster.
+
+## Parameters and Parametrized Commands Notation
+Some commands in this manual include parameters like IPs, usernames, etc. 
+When you see a command like this:
+```
+ssh $(REMOTE_USER_NAME)@$(external)
+```
+you should replace `$(REMOTE_USER_NAME)` and `$(external)` with the actual values 
+(e.g. `team` and `91.142.74.206`). So the resulting command will be:
+
+```bash
+ssh team@91.142.74.206
+```
+
+Throughout this manual, we use some variables, defined in `config.yaml` (i.e. external, 
+jump_node.name, etc.). We also use the following parameters:
+```yaml
 - REMOTE_USER_NAME:
     - Description: name of the user on all nodes (must be given by instructor)
     - Default: 'team'
@@ -10,24 +34,17 @@ Let's define some variables which will be used during this instruction:
     - Description: password of user above (must be given by instructor)
 - HADOOP_USER_PASS
     - Description: password for the hadoop user for all nodes (simply generate hard password for hadoop user yourself)
-- All variables from config.yaml (i.e. external, jump_node.name, etc.)
-
-Remarks:
-- One's SSH public key must be previously put into the JumpNode by the instructor
-- If 'sudo' is used, then value of REMOTE_USER_PASS must be passed, if required
-- If after some commands execution one will be asked to press 'Enter' or pass "yes", please, do so
-- When notation \$(variable_name) is used, it means that you should pass the value of this variable, i.e:
-```bash
-REMOTE_USER_NAME    = team
-external            = 91.142.74.206
-
-ssh $(REMOTE_USER_NAME)@$(external)
-# The commmand above must be replaced with values of variables
-ssh team@91.142.74.206
 ```
 
-Let's start!
+## Additional Remarks
+While proceeding with this manual, please note that:
+- your SSH public key must be previously put into the JumpNode by the instructor
+- wherever `sudo` is used the REMOTE_USER_PASS value must be passed, if required
+- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution, please, do so
 
+**Let's start!**
+
+## Configuring YARN and MapReduce Components
 Connect to JumpNode:
 ```bash
 # Connect to JumpNode
@@ -41,7 +58,8 @@ Connect to NameNode:
 ssh hadoop@$(name_node.name)
 ```
 
-Please ensure that your hadoop instance is stopped before proceeding. If you followed the first instruction till the end, it should be already stopped. Otherwise:
+Please ensure that your hadoop instance is stopped before proceeding. If you followed 
+the first instruction till the end, it should be already stopped. Otherwise:
 
 ```bash
 # You are currently on the NameNode since last step
@@ -57,9 +75,11 @@ Get to the following directory:
 cd hadoop-3.4.0/etc/hadoop
 ```
 
-Replace the content of file _configs/hadoop/generated/mapred-site.xml_ from your local machine to the _mapred-site.xml_ on NameNode to the current directory
+Replace the content of `mapred-site.xml` file located in current directory on NameNode with the content 
+of `configs/hadoop/generated/mapred-site.xml` file from your local machine
 
-Replace the content of file _configs/hadoop/generated/yarn-site.xml_ from your local machine to the _yarn-site.xml_ on NameNode to the current directory
+Replace the content of `yarn-site.xml` file located in current directory on NameNode with the content
+of `configs/hadoop/generated/yarn-site.xml` file from your local machine
 
 Transfer all the files to all other nodes:
 ```bash
@@ -74,7 +94,7 @@ scp yarn-site.xml $(data_node_00.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 scp yarn-site.xml $(data_node_01.name):/home/hadoop/hadoop-3.4.0/etc/hadoop
 ```
 
-Get to the /hadoop-3.4.0 directory:
+Get to the `/hadoop-3.4.0` directory:
 ```bash
 cd ../../
 ```
@@ -98,6 +118,7 @@ exit
 exit
 ```
 
+## Publishing YARN and MapReduce Services with Nginx
 Create the file _/etc/nginx/sites-available/ya_ on JumpNode and copy the content of file _configs/nginx/generated/ya_ from your local machine to it
 
 Create the file _/etc/nginx/sites-available/dh_ on JumpNode and copy the content of file _configs/nginx/generated/dh_ from your local machine to it
@@ -123,6 +144,7 @@ sudo systemctl reload nginx
 
 The setup is finished!
 
+## Review the Results
 Now you can access:
 - YARN service interface by: http://\$(external):8088/
 - NodeManager for DataNode on NameNode service interface by: http://\$(external):8042/
@@ -134,6 +156,8 @@ Remark: to authenticate, one should pass a username and password:
 - username: hadoop
 - password: HADOOP_USER_PASS
 
+
+## Stopping YARN and MapReduce Components
 To stop the YARN and HistoryServer, do the following:
 ```bash
 # You are currently on the JumpNode since last step
@@ -152,7 +176,10 @@ sbin/stop-yarn.sh
 
 For instructions on how to stop the Hadoop instance please see the first instruction.
 
-Also must be noted one important problem that can arise. Yarn may require access to some files in _/tmp_ directory, so, let's give permissions to this directory.
+
+## Configuring access to `/tmp` directory
+Also must be noted one important problem that can arise. Yarn may require access to some files 
+in `/tmp` directory, so, let's give permissions to this directory.
 
 Connect to JumpNode:
 ```bash
