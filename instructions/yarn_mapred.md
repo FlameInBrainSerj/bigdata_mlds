@@ -8,31 +8,31 @@
 - [Stopping YARN and MapReduce Components](#stopping-yarn-and-mapreduce-components)
 - [Configuring access to `/tmp` directory](#configuring-access-to-tmp-directory)
 
-**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the 
+**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the
 [hdfs_cluster.md](hdfs_cluster.md) instructions for deploying the Hadoop cluster.
 
 ## Parameters and Parametrized Commands Notation
-Some commands in this manual include parameters like IPs, usernames, etc. 
+Some commands in this manual include parameters like IPs, usernames, etc.
 When you see a command like this:
 ```
 ssh $(REMOTE_USER_NAME)@$(external)
 ```
-you should replace `$(REMOTE_USER_NAME)` and `$(external)` with the actual values 
+you should replace `$(REMOTE_USER_NAME)` and `$(external)` with the actual values
 (e.g. `team` and `91.142.74.206`). So the resulting command will be:
 
 ```bash
 ssh team@91.142.74.206
 ```
 
-Throughout this manual, we use some variables, defined in `config.yaml` (i.e. external, 
+Throughout this manual, we use some variables, defined in `config.yaml` (i.e. external,
 jump_node.name, etc.). We also use the following parameters:
 ```yaml
 - REMOTE_USER_NAME:
     - Description: name of the user on all nodes (must be given by instructor)
     - Default: 'team'
-- REMOTE_USER_PASS
+- REMOTE_USER_PASS:
     - Description: password of user above (must be given by instructor)
-- HADOOP_USER_PASS
+- HADOOP_USER_PASS:
     - Description: password for the hadoop user for all nodes (simply generate hard password for hadoop user yourself)
 ```
 
@@ -40,12 +40,12 @@ jump_node.name, etc.). We also use the following parameters:
 While proceeding with this manual, please note that:
 - your SSH public key must be previously put into the JumpNode by the instructor;
 - wherever `sudo` is used the REMOTE_USER_PASS value must be passed, if required;
-- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution, 
+- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution,
 please, do so;
-- some steps of the manual might require you to copy the content of previously generated configuration files 
-from your local machine (_you can learn more on generating config files in [readme](../README.md#generate-configs)_). 
-For brevity, we specify paths on the local machine relatively to the directory where 
-you cloned this repository. So, the path `configs/hadoop/generated/` refers to the directory 
+- some steps of the manual might require you to copy the content of previously generated configuration files
+from your local machine (_you can learn more on generating config files in [readme](../README.md#generate-configs)_).
+For brevity, we specify paths on the local machine relatively to the directory where
+you cloned this repository. So, the path `configs/hadoop/generated/` refers to the directory
 `<repo_root>/configs/hadoop/generated/`.
 
 **Let's start!**
@@ -64,7 +64,7 @@ Connect to NameNode:
 ssh hadoop@$(name_node.name)
 ```
 
-Please ensure that your hadoop instance is stopped before proceeding. If you followed 
+Please ensure that your hadoop instance is stopped before proceeding. If you followed
 the first instruction till the end, it should be already stopped. Otherwise:
 
 ```bash
@@ -81,7 +81,7 @@ Get to the following directory:
 cd hadoop-3.4.0/etc/hadoop
 ```
 
-Replace the content of `mapred-site.xml` file located in current directory on NameNode with the content 
+Replace the content of `mapred-site.xml` file located in current directory on NameNode with the content
 of `configs/hadoop/generated/mapred-site.xml` file from your local machine
 
 Replace the content of `yarn-site.xml` file located in current directory on NameNode with the content
@@ -184,7 +184,7 @@ For instructions on how to stop the Hadoop instance please see the first instruc
 
 
 ## Configuring access to `/tmp` directory
-Also must be noted one important problem that can arise. Yarn may require access to some files 
+Also must be noted one important problem that can arise. Yarn may require access to some files
 in `/tmp` directory, so, let's give permissions to this directory.
 
 Connect to JumpNode:

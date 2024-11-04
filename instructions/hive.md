@@ -6,32 +6,32 @@
   - [Load Data to Hive Database](#load-data-to-hive-database)
   - [Partitioning Data](#partitioning-data)
 
-**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the 
-[hdfs_cluster.md](hdfs_cluster.md) and [yarn_mapred.md](yarn_mapred.md) instructions for 
-deploying components of the Hadoop cluster. 
+**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the
+[hdfs_cluster.md](hdfs_cluster.md) and [yarn_mapred.md](yarn_mapred.md) instructions for
+deploying components of the Hadoop cluster.
 
 ## Parameters and Parametrized Commands Notation
-Some commands in this manual include parameters like IPs, usernames, etc. 
+Some commands in this manual include parameters like IPs, usernames, etc.
 When you see a command like this:
 ```
 ssh $(REMOTE_USER_NAME)@$(external)
 ```
-you should replace `$(REMOTE_USER_NAME)` and `$(external)` with the actual values 
+you should replace `$(REMOTE_USER_NAME)` and `$(external)` with the actual values
 (e.g. `team` and `91.142.74.206`). So the resulting command will be:
 
 ```bash
 ssh team@91.142.74.206
 ```
 
-Throughout this manual, we use some variables, defined in `config.yaml` (i.e. external, 
+Throughout this manual, we use some variables, defined in `config.yaml` (i.e. external,
 jump_node.name, etc.). We also use the following parameters:
 ```yaml
 - REMOTE_USER_NAME:
     - Description: name of the user on all nodes (must be given by instructor)
     - Default: 'team'
-- REMOTE_USER_PASS
+- REMOTE_USER_PASS:
     - Description: password of user above (must be given by instructor)
-- HADOOP_USER_PASS
+- HADOOP_USER_PASS:
     - Description: password for the hadoop user for all nodes (simply generate hard password for hadoop user yourself)
 ```
 
@@ -39,12 +39,12 @@ jump_node.name, etc.). We also use the following parameters:
 While proceeding with this manual, please note that:
 - your SSH public key must be previously put into the JumpNode by the instructor;
 - wherever `sudo` is used the REMOTE_USER_PASS value must be passed, if required;
-- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution, 
+- whenever you're asked to press 'Enter' or pass "yes" in order to proceed with a command execution,
 please, do so;
-- some steps of the manual might require you to copy the content of previously generated configuration files 
-from your local machine (_you can learn more on generating config files in [readme](../README.md#generate-configs)_). 
-For brevity, we specify paths on the local machine relatively to the directory where 
-you cloned this repository. So, the path `configs/hadoop/generated/` refers to the directory 
+- some steps of the manual might require you to copy the content of previously generated configuration files
+from your local machine (_you can learn more on generating config files in [readme](../README.md#generate-configs)_).
+For brevity, we specify paths on the local machine relatively to the directory where
+you cloned this repository. So, the path `configs/hadoop/generated/` refers to the directory
 `<repo_root>/configs/hadoop/generated/`.
 
 **Let's start!**
@@ -99,10 +99,10 @@ Switch back to user REMOTE_USER_NAME:
 exit
 ```
 
-Replace the content of `/etc/postgresql/16/main/postgresql.conf` on NameNode with the content 
+Replace the content of `/etc/postgresql/16/main/postgresql.conf` on NameNode with the content
 of `configs/postgres/generated/postgresql.conf` file from your local machine
 
-Replace the content of `/etc/postgresql/16/main/pg_hba.conf` on NameNode with the content 
+Replace the content of `/etc/postgresql/16/main/pg_hba.conf` on NameNode with the content
 of `configs/postgres/generated/pg_hba.conf` file from your local machine
 
 Restart the Posttgresl:
@@ -176,10 +176,10 @@ Get to the following directory:
 cd ../conf/
 ```
 
-Create `hive-site.xml` on JumpNode in the current directory and copy the content of file 
+Create `hive-site.xml` on JumpNode in the current directory and copy the content of file
 `configs/hadoop/generated/hive-site.xml` from your local machine to it
 
-Replace the content of `~/.profile` on JumpNode with the content 
+Replace the content of `~/.profile` on JumpNode with the content
 of `configs/hadoop/generated/jn_.profile` file from your local machine
 
 Activate `~/.profile`:
@@ -187,7 +187,7 @@ Activate `~/.profile`:
 source ~/.profile
 ```
 
-Create folders for Hive in Hadoop file system and give required permissions (_please note that all Hadoop services 
+Create folders for Hive in Hadoop file system and give required permissions (_please note that all Hadoop services
 must be started before you proceed; you can look at how to start them in the [previous guide about YARN](yarn_mapred.md)_):
 
 ```bash
