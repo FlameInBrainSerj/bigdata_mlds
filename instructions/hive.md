@@ -153,17 +153,17 @@ exit
 
 Run the following command and wait till hive package is downloaded:
 ```bash
-wget https://dlcdn.apache.org/hive/hive-4.0.1/apache-hive-4.0.1-bin.tar.gz
+wget https://archive.apache.org/dist/hive/hive-4.0.0-alpha-2/apache-hive-4.0.0-alpha-2-bin.tar.gz
 ```
 
 Unarchive hive package:
 ```bash
-tar -xvzf apache-hive-4.0.1-bin.tar.gz
+tar -xvzf apache-hive-4.0.0-alpha-2-bin.tar.gz
 ```
 
 Get to the following directory:
 ```bash
-cd apache-hive-4.0.1-bin/lib/
+cd apache-hive-4.0.0-alpha-2-bin/bin
 ```
 
 Install JDBC driver to allow hive to connect to postgresql:
