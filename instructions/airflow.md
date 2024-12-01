@@ -57,6 +57,7 @@ you cloned this repository. So, the path `configs/hadoop/generated/` refers to t
 ## Deploy Airflow using Docker
 
 // TODO: добавить необходимые requirements
+// TODO: расписать суть + docker compose команды
 
 ## Create DAG for Spark Job
 
@@ -64,4 +65,4 @@ you cloned this repository. So, the path `configs/hadoop/generated/` refers to t
 
 ## Schedule and run DAG
 
-// TODO: ну, тут все ясно
+// TODO: ну, тут все ясно (по сути, заключение)
