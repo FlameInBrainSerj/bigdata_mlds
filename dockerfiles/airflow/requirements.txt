@@ -1,0 +1,5 @@
+pandas
+psycopg2-binary
+apache-airflow-providers-postgres
+backoff
+cryptography==41.0.4
