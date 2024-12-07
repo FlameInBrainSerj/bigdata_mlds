@@ -3,7 +3,7 @@
   - [Additional Remarks](#additional-remarks)
   - [Install Docker](#install-docker)
   - [Deploy Airflow using Docker](#deploy-airflow-using-docker)
-  - [Create DAG for Spark Job](#create-dag-for-spark-job)
+  - [DAG for Spark Job](#dag-for-spark-job)
   - [Schedule and run DAG](#schedule-and-test-dag)
 
 // TODO: add spark guide
@@ -50,19 +50,68 @@ you cloned this repository. So, the path `configs/hadoop/generated/` refers to t
 
 **Let's start!**
 
-## Install Docker
+We will deploy Airflow in docker containers for convenience.
 
-// TODO: взять офиц инструкцию, там можно не думать
+## Install Docker
+Connect to JumpNode:
+```bash
+ssh -i path/to/ssh_key $(REMOTE_USER_NAME)@$(external)
+```
+
+Install Docker (instruction from the official site):
+```bash
+sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+## DAG for Spark Job
+
+// TODO: добавить ссылку на гайд HW4
+By the path `airflow/dags/spark_base.py` one can find DAG with task in the form of PythonOperator, which executes commands that were done during HW4 (ref), but now will execute them using Airflow orchestrator. We set `execution_time` to None, as we do not want DAG to be executed regularly in our case, but triggered manually.
 
 ## Deploy Airflow using Docker
+Switch to hadoop user:
+```bash
+sudo -i -u hadoop
+```
 
-// TODO: добавить необходимые requirements
-// TODO: расписать суть + docker compose команды
+Create some required folders:
+```bash
+mkdir -p scripts/postgres_init_script/
+mkdir -p dockerfiles/airflow/
+mkdir -p airflow/dags/
+```
 
-## Create DAG for Spark Job
+Create the file `docker-compose.yml` and copy the content of file `docker-compose.yml` from your local machine to it
 
-// TODO: написать даг заранее, а здесь оставить пояснения к нему
+Create the file by the path `scripts/postgres_init_script/create-multiple-postgresql-databases.sh` and copy the content of file `scripts/postgres_init_script/create-multiple-postgresql-databases.sh` from your local machine to it
+
+Create the file by the path `dockerfiles/airflow/Dockerfile` and copy the content of file `dockerfiles/airflow/Dockerfile` from your local machine to it
+
+Create the file by the path `dockerfiles/airflow/requirements.txt` and copy the content of file `dockerfiles/airflow/requirements.txt` from your local machine to it
+
+Create the file by the path `airflow/dags/spark_base.py` and copy the content of file `airflow/dags/spark_base.py` from your local machine to it
+
+Run the following command:
+```bash
+docker compose up -d
+```
+
+Now, you will need to wait for about 5 minutes for all airflow services to start. Please, be patient!
 
 ## Schedule and run DAG
 
-// TODO: ну, тут все ясно (по сути, заключение)
+Now you can access Airflow Webserver by: http://\$(external):8084/
+
+// TODO: Расписать пошагово, как триггернуть ДАГ
