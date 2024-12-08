@@ -64,5 +64,5 @@ All instructions are placed in directory /instructions:
 - [hdfs_cluster.md](instructions/hdfs_cluster.md) - guide to deploy Hadoop cluster on 3 nodes + jump node for interaction with it (a.k.a. HW1)
 - [yarn_mapred.md](instructions/yarn_mapred.md)  - guide to deploy YARN with MapRed components of Hadoop (a.k.a. HW2)
 - [hive.md](instructions/hive.md) - guide to deploy Hive and upload data to Hive in partitioned format (a.k.a. HW3)
-- [spark.md](instructions/spark.md) - guide to deploy Spark and execute Spark Job in ipython (a.k.a. HW4)
+- [spark.md](instructions/spark.md) - guide to deploy Spark and execute Spark Job as python script (a.k.a. HW4)
 - [airflow.md](instructions/airflow.md) - guide to deploy the Airflow and execute Spark Job using it (a.k.a. HW5)

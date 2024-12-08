@@ -6,10 +6,7 @@
   - [DAG for Spark Job](#dag-for-spark-job)
   - [Schedule and run DAG](#schedule-and-test-dag)
 
-// TODO: add spark guide
-**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the
-[hdfs_cluster.md](hdfs_cluster.md), [yarn_mapred.md](yarn_mapred.md), [hive.md](hive.md) instructions for
-deploying components of the Hadoop cluster.
+**IMPORTANT NOTE**: Before following this guide, ensure you have completed all steps in the [hdfs_cluster.md](hdfs_cluster.md), [yarn_mapred.md](yarn_mapred.md), [hive.md](hive.md), [spark.md](spark.md) instructions for deploying components of the Hadoop cluster.
 
 ## Parameters and Parametrized Commands Notation
 Some commands in this manual include parameters like IPs, usernames, etc.
