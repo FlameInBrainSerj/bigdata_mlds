@@ -386,7 +386,6 @@ Now you can access:
 - username: hadoop
 - password: HADOOP_USER_PASS
 
-
 ## Stop the Cluster
 To stop the cluster, do the following:
 ```bash
