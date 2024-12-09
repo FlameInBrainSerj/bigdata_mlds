@@ -68,7 +68,7 @@ sudo -i -u hadoop
 ```
 
 ## DAG for Spark Job
-By the path `airflow/dags/spark_base.py` one can find DAG with task in the form of PythonOperator, which executes commands that were presented during [spark.md](spark.md) in [spark_base_job.py](../spark/jobs/spark_base_job.py) script, but now we will execute them using Airflow orchestrator. We set `execution_time` to None, as we do not want DAG to be executed regularly in our case, but triggered manually.
+By the path `airflow/dags/dag_spark_base_job.py` one can find DAG with task in the form of PythonOperator, which executes commands that were presented during [spark.md](spark.md) in [spark_base_job.py](../spark/jobs/spark_base_job.py) script, but now we will execute them using Airflow orchestrator. We set `execution_time` to None, as we do not want DAG to be executed regularly in our case, but triggered manually.
 
 ## Deploy Airflow
 Create some required folders:
